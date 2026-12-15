@@ -1932,6 +1932,35 @@ function wBig(x){for(const o of ORBS)if(o.on){const[a,b]=w2s(o.x,o.z);x.fillStyl
  for(const st of STAT)ic(st.x,st.z,'♆',st.on?'#7dffd8':'#aab');for(const d of DOMS)ic(d.x,d.z,'◎',d.cd>0?'#777':'#d090ff');for(const q of PUZ)if(!q.done)ic(q.x,q.z,'✦','#ffa040');
  for(const s of ISL)ic(s.x,s.z,'☁','#e8f4ff');for(const c of CAMPS)if(!c.open)ic(c.x,c.z+6,'⛺','#ffcf80')}
 if(WSAVE){wApply(WSAVE);WSAVE=null}
+
+// ===== fire elemental companion =====
+const FE={x:px+2,z:pz+2,y:0,cd:1,nv:4,rt:0,tg:null,r:.6,fe:1,ph:0};
+{const g=new W.Group();FE.g=g;const om=(c,i,o)=>new W.MeshStandardMaterial({color:L(c),emissive:L(c),emissiveIntensity:i,roughness:.4,transparent:true,opacity:o||1});
+ FE.core=new W.Mesh(new W.IcosahedronGeometry(.55,2),om(0xff6a10,2.6,.95));g.add(FE.core);
+ const inner=new W.Mesh(new W.SphereGeometry(.3,14,10),new W.MeshBasicMaterial({color:0xfff2c0}));g.add(inner);
+ FE.crown=new W.Group();g.add(FE.crown);for(let i=0;i<7;i++){const a=i/7*6.28,c=new W.Mesh(new W.ConeGeometry(.16,.8,6),om(i%2?0xffb030:0xff3a10,2.4,.9));c.position.set(Math.cos(a)*.5,.45,Math.sin(a)*.5);c.rotation.set(Math.sin(a)*.5,0,-Math.cos(a)*.5);FE.crown.add(c)}
+ FE.arms=[];for(const sd of[-1,1]){const a=new W.Mesh(new W.ConeGeometry(.18,1,6),om(0xff5010,2.2,.85));a.position.set(sd*.85,-.1,0);a.rotation.z=sd*2.2;g.add(a);FE.arms.push(a)}
+ const tail=new W.Mesh(new W.ConeGeometry(.35,1.2,8),om(0xff4010,2,.7));tail.position.y=-.8;tail.rotation.x=Math.PI;g.add(tail);
+ const gl=new W.Sprite(new W.SpriteMaterial({map:glowT,color:0xff7020,transparent:true,opacity:.8,blending:W.AdditiveBlending,depthWrite:false}));gl.scale.setScalar(3.4);g.add(gl);
+ S.add(g);FE.lb=label('Olov ruhi','#ffb060');}
+const FBL=[];
+function feScan(r){const out=[];const c=(o,x,z)=>{if(Math.hypot(x-FE.x,z-FE.z)<r)out.push(o)};
+ for(const e of ents)if(!e.dead&&e.sp.host)c(e,e.x,e.z);for(const f of kfolk)if(!f.dead&&f.k.angry>0&&f.kind!=='res')c(f,f.x,f.z);
+ for(const K of krakens)if(!K.dead)c(K,K.x,K.z);if(!FB.dead&&FB.act)c(FB,FB.x,FB.z);if(RIV&&!RIV.dead)c(RIV,RIV.x,RIV.z);return out}
+function feStep(dt){if(pDead)return;const fx=Math.sin(rot),fz=Math.cos(rot),tx=px+fx*2.4+fz*1.3,tz=pz+fz*2.4-fx*1.3;
+ FE.x+=(tx-FE.x)*Math.min(1,dt*4);FE.z+=(tz-FE.z)*Math.min(1,dt*4);if(Math.hypot(px-FE.x,pz-FE.z)>30){FE.x=tx;FE.z=tz}
+ FE.cd-=dt;FE.nv-=dt;FE.rt-=dt;if(FE.rt<=0||(FE.tg&&FE.tg.dead)){FE.rt=.3;FE.tg=allyTarget(FE)}
+ const D=Math.round(PD*.6);
+ if(FE.tg&&FE.cd<=0&&Math.hypot(FE.tg.x-FE.x,FE.tg.z-FE.z)<20){FE.cd=.9;const m=new W.Sprite(new W.SpriteMaterial({map:glowT,color:0xff8a20,transparent:true,blending:W.AdditiveBlending,depthWrite:false}));m.scale.setScalar(1.3);m.position.set(FE.x,FE.y,FE.z);S.add(m);FBL.push({m,tg:FE.tg,d:D})}
+ if(FE.nv<=0){const l=feScan(8);if(l.length>=2){FE.nv=7;const y=GY(FE.x,FE.z)+.3;fx2(FE.x,y+1,FE.z,0xff5010,9,.5);for(let i=0;i<20;i++){const a=i/20*6.28;emit(FE.x+Math.cos(a)*2,y+.5,FE.z+Math.sin(a)*2,Math.cos(a)*10,rnd(1,3),Math.sin(a)*10,rnd(.4,.7),1)}
+  l.slice(0,8).forEach(o=>hitAny(o,D*2.5,null));toast('Olov ruhi: Olovli halqa!')}else FE.nv=1}
+ for(let i=FBL.length-1;i>=0;i--){const b=FBL[i],t=b.tg,p=b.m.position,ty=t.fb?GY(t.x,t.z)+6:GY(t.x,t.z)+1.3,dx=t.x-p.x,dy=ty-p.y,dz=t.z-p.z,d=Math.hypot(dx,dy,dz);
+  if(t.dead||d<.8){if(!t.dead){hitAny(t,b.d,null);fx2(t.x,ty,t.z,0xff6a10,2.6,.3);burst(t.x,ty,t.z,14,8,1)}S.remove(b.m);b.m.material.dispose();FBL.splice(i,1);continue}
+  const k=Math.min(1,28*dt/d);p.x+=dx*k;p.y+=dy*k;p.z+=dz*k;if(Math.random()<.8)emit(p.x,p.y,p.z,rnd(-.5,.5),rnd(0,1),rnd(-.5,.5),rnd(.2,.45),1)}}
+function fx2(x,y,z,c,s,l){try{fx(x,y,z,c,s,l)}catch(e){}}
+function feAnim(t,dt){FE.y=Math.max(GY(FE.x,FE.z),WL)+2+(flying?py-GY(px,pz):0)*.9+Math.sin(t*2.4)*.25;FE.g.position.set(FE.x,FE.y,FE.z);FE.g.visible=!pDead;FE.lb.visible=!pDead;FE.lb.position.set(FE.x,FE.y+1.4,FE.z);
+ FE.crown.rotation.y+=dt*3;FE.core.rotation.y-=dt*1.5;FE.core.scale.setScalar(1+Math.sin(t*9)*.06);FE.arms.forEach((a,i)=>a.rotation.x=Math.sin(t*3+i*3)*.5);
+ if(Math.random()<.6)emit(FE.x+rnd(-.3,.3),FE.y-.6,FE.z+rnd(-.3,.3),rnd(-.3,.3),rnd(.5,1.8),rnd(-.3,.3),rnd(.3,.6),1)}
 let nmTag=null;
 try{$('nm').value=localStorage.getItem('sv_name')||''}catch(e){}
 function setName(){const n=$('nm').value.trim()||'Ritsar';try{localStorage.setItem('sv_name',n)}catch(e){}
@@ -1940,7 +1969,7 @@ $('nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('ovB').click()});
 function loop(){requestAnimationFrame(loop);const dt=Math.min(clk.getDelta(),.05);t+=dt;let gdt=dt;if(hitStop>0){hitStop-=dt;gdt=dt*.06}
  if(MOB&&innerHeight>innerWidth)return;
  P.scale.setScalar(1+Math.min(.3,(LV-1)*.01));
- if(run&&!mapOpen){step(gdt);chestStep(gdt);worldStep(gdt);wpStep()}worldAnim(t,dt);grassStep();wpAnim(t);
+ if(run&&!mapOpen){step(gdt);chestStep(gdt);worldStep(gdt);feStep(gdt);wpStep()}worldAnim(t,dt);feAnim(t,dt);grassStep();wpAnim(t);
  if(nmTag){nmTag.position.set(px,py+3*P.scale.y,pz);nmTag.visible=!pDead}
  uT.value=t;npcAnim(t);ring.rotation.y+=dt*.8;ring.rotation.x=Math.sin(t*.7)*.4;
  P.position.set(px,py,pz);P.rotation.y=rot+twist;P.visible=!pDead&&(hurtT<=0||Math.floor(t*14)%2===0);warAnim(t,dt);allyAnim(t,dt);krakenAnim(t);heroAnim();fxStep(dt);kAnim(t,dt);fbAnim(t,dt);
@@ -1957,7 +1986,7 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(clk.getDelta(),.05
  sun.position.set(px+SUN.x,py+SUN.y,pz+SUN.z);sun.target.position.set(px,py,pz);
  R.render(S,C)}
 C.position.set(px-9,GY(px,pz)+5,pz);if(isMax())LV=999;stats();hp=MH;hpUI();lvUI();relevelAll();relevelReady=1;
-(async()=>{try{if(!window.claude||!claude.use)return;}catch(e){}})();grassStep(true);
+(async()=>{try{if(!window.claude||!claude.use)return;const u=await claude.use('user');if(u&&await u.isOwner()){OWNER=true;try{localStorage.setItem('wi_max','1')}catch(e){}setMax(true)}}catch(e){}})();grassStep(true);
 $('hq').textContent='Grafika: '+(HQ?'HD':'Tez');$('hq').addEventListener('pointerdown',e=>{e.stopPropagation();HQ=!HQ;try{localStorage.setItem('sv_hq',HQ?'1':'0')}catch(_){}setQ();$('hq').textContent='Grafika: '+(HQ?'HD':'Tez')});$('load').remove();loop();
 addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()});
 }

@@ -34,9 +34,9 @@ html,body{height:100%;overflow:hidden;background:#9cc3e0;font-family:'Baloo 2',s
 #ov small{display:block;margin-top:18px;opacity:.85;font-size:14px}
 #load{position:fixed;inset:auto 0 12px;text-align:center;color:#fff;font-size:14px}
 </style>
-<div id="hud"><div>Hayot <span id="hpn">500 / 500</span><div class="bar"><div id="hp"></div></div><div id="lv">Daraja <b id="lvn">1</b> <span id="xpn"></span><div class="bar xb"><div id="xp"></div></div></div></div><div id="cr">Kristallar <b id="cn">0</b></div></div>
+<div id="hud"><div>Hayot <span id="hpn">500 / 500</span><div class="bar"><div id="hp"></div></div><div id="lgn"></div><div id="lv">Daraja <b id="lvn">1</b> <span id="xpn"></span><div class="bar xb"><div id="xp"></div></div></div></div><div id="cr">Kristallar <b id="cn">0</b></div></div>
 <style>
-#lv{margin-top:4px;font-size:14px}#lv b{color:#ffd84a;font-size:17px}#lv span{font-size:12px;opacity:.9}.xb{height:8px!important;border-width:1.5px!important}#xp{height:100%;width:0;background:linear-gradient(90deg,#ffd84a,#ffb020);transition:width .2s}
+#lgn{display:none;margin-top:4px;font-size:13px;color:#ffe9a8}#lv{margin-top:4px;font-size:14px}#lv b{color:#ffd84a;font-size:17px}#lv span{font-size:12px;opacity:.9}.xb{height:8px!important;border-width:1.5px!important}#xp{height:100%;width:0;background:linear-gradient(90deg,#ffd84a,#ffb020);transition:width .2s}
 #hq{position:fixed;top:200px;right:12px;width:116px;pointer-events:auto;font:800 13px 'Baloo 2',sans-serif;color:#fff;background:#0006;border:2px solid #fff;border-radius:14px;padding:4px 0}
 #lvup{position:fixed;top:34%;left:50%;transform:translate(-50%,-50%);font-size:40px;font-weight:800;color:#ffd84a;text-shadow:0 3px 0 #7a4a00,0 0 20px #ffb020;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
 #boss{display:none;position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(300px,52vw);text-align:center;color:#ffd84a;font-weight:800;font-size:14px;text-shadow:0 1px 3px #000c;pointer-events:none}#boss .bar{width:100%;height:12px}#bossB{height:100%;background:linear-gradient(90deg,#b01a1a,#ff5a2a)}
@@ -360,7 +360,7 @@ const ARM=[
  {n:"Kosmik imperator",st:0x2a1a4a,dk:0x0a0618,tr:0xc8a0ff,cl:0x1a0a3a,gl:0xb070ff}];
 let armorTier=-1,armorG=null;const armorFX={halo:null,wings:[],orbs:[],flames:[],aura:null};
 const capeM=cape.material;
-function applyArmor(t){armorTier=t;const A=ARM[t%10],rank=Math.floor(t/10),pw=Math.min(1,t/12);
+function applyArmor(t){armorTier=t;const A=ARM[t%10],rank=Math.floor(t/10),pw=Math.min(1,t/12);legionColors(A);
  steelM.color.copy(L(A.st));darkSteel.color.copy(L(A.dk));goldM.color.copy(L(A.tr));clothM.color.copy(L(A.cl));capeM.color.copy(L(A.cl));
  steelM.metalness=.9;steelM.roughness=Math.max(.12,.3-t*.01);
  goldM.emissive.copy(L(A.gl)).multiplyScalar(t>=2?.15+pw*.35:0);steelM.emissive.copy(L(A.gl)).multiplyScalar(t>=9?.08:0);
@@ -727,17 +727,17 @@ function warAnim(t,dt){
   for(const m of b.mats)m.emissive.setHex(b.fl>0?0x442222:0)}
  for(const f of flags){const p=f.geometry.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i);p.setZ(i,Math.sin(x*2.2-t*5)*.2*(x+1.2)/2.4)}p.needsUpdate=true}
  mapT-=dt;if(mapT<=0){mapT=.25;drawMap()}}
-function die(){pDead=true;respT=6;hp=0;hpUI();P.visible=false;toast("Siz yiqildingiz!")}
+function die(){pDead=true;respT=6;hp=0;hpUI();P.visible=false;toast(`Siz yiqildingiz — daraja ${LV} saqlanib qoladi`);try{save()}catch(e){}}
 
 // ===== levels =====
 let LV=1,XP=0,BD=0,MH=500,SPD=7;
 const XPV={rabbit:5,deer:8,wolf:20,skeleton:25,demon:30,mage:35,bear:45,golem:120,kraken:600,sword:15,archer:15,heavy:40,tower:300,keep:2000,crystal:50,hero:150,king:8000,guard:60,citizen:5};
 const need=l=>Math.round(120+l*80+l*l*1.6);
-function stats(){MH=500+(LV-1)*60;PD=40+(LV-1)*12+BD;SPD=7+Math.min(3,(LV-1)*.05);const at=Math.floor((LV-1)/5);if(at!==armorTier)applyArmor(at)}
+function stats(){MH=500+(LV-1)*60;PD=40+(LV-1)*12+BD;SPD=7+Math.min(3,(LV-1)*.05);const at=Math.floor((LV-1)/5);if(at!==armorTier)applyArmor(at);if(typeof legionSync==='function')legionSync()}
 function lvUI(){$('lvn').textContent=LV;$('xp').style.width=(LV>=999?100:XP/need(LV)*100)+'%';$('xpn').textContent=LV>=999?'MAX':XP+' / '+need(LV)}
 function gainXP(k,mul=1){const v=Math.max(1,Math.round((XPV[k]||10)*mul));if(LV>=999)return;XP+=v;let up=false;
  while(LV<999&&XP>=need(LV)){XP-=need(LV);LV++;up=true}
- if(up){stats();hp=MH;hpUI();relevelFar();const e=$('lvup');e.textContent='Daraja '+LV+'!';e.style.opacity=1;clearTimeout(gainXP.h);gainXP.h=setTimeout(()=>e.style.opacity=0,1500);lvRing.material.opacity=1}
+ if(up){stats();hp=MH;hpUI();relevelFar();try{save()}catch(e){}const e=$('lvup');e.textContent='Daraja '+LV+'!'+(LV>50?" Yangi ruh ritseri!":'');e.style.opacity=1;clearTimeout(gainXP.h);gainXP.h=setTimeout(()=>e.style.opacity=0,1500);lvRing.material.opacity=1}
  lvUI()}
 const lvRing=new W.Mesh(new W.TorusGeometry(1.2,.08,8,40),new W.MeshBasicMaterial({color:0xffd84a,transparent:true,opacity:0,blending:W.AdditiveBlending,depthWrite:false}));lvRing.rotation.x=-Math.PI/2;S.add(lvRing);
 function label(t,col){const c=document.createElement('canvas');c.width=512;c.height=96;const x=c.getContext('2d');x.font="800 54px 'Baloo 2',sans-serif";x.textAlign='center';x.textBaseline='middle';
@@ -1274,12 +1274,35 @@ function compModel(d){const m=animeModel(Object.assign({fem:1},d)),hd=m.hd;
   const tl=scl(mk(cyl,f,0,.95,-.32,m.b),.05,.8,.05);tl.rotation.x=-.8}
  if(d.extra==='horns'){const hm=std(0x1a1010,.35,.2);for(const s2 of[-1,1]){const h=scl(mk(cone,hm,s2*.12,.2,0,hd),.04,.2,.04);h.rotation.set(-.4,0,-s2*.5)}}
  m.g.scale.setScalar(1.1);S.remove(m.g);return m}
-function compDmg(a){return Math.round(a.base*dmf(LV+6)*.8)}
+function compDmg(a){const k=a.legion?Math.min(3,Math.sqrt(Math.max(1,legionSize()/LGMAX))):1;return Math.round(a.base*dmf(LV+6)*.8*k)}
 function joinComp(style,silent){if(COMPS.includes(style)||!CDEF[style])return;COMPS.push(style);const d=CDEF[style];
  const a=addAlly(d.n,()=>compModel(d),{x:px+rnd(-2,2),z:pz+rnd(-2,2),fw:d.fw,sd:d.sd,lh:2.85,spd:12,dmg:d.base,base:d.base,rng:d.rng,cdr:d.cdr,ranged:d.ranged,arrow:d.arrow,bolt:d.bolt,comp:1,fxc:d.fx,el:d.el,bld:1});
  S.remove(a.lb);a.lb=label(`${d.n} — ${d.t}`,'#ffc8e8');a.lb.scale.set(3.4,.64,1);
  if(!silent){toast(`${d.n} sizga sherik bo'ldi!`);fx(a.x,GY(a.x,a.z)+1.3,a.z,d.fx,7,.9);for(let i=0;i<16;i++){const b=i/16*6.283;fx(a.x+Math.cos(b)*1.8,GY(a.x,a.z)+.3,a.z+Math.sin(b)*1.8,d.fx,1.4,.8)}try{save()}catch(e){}}}
 
+// ===== spirit legion: after level 50 every level-up adds one boss-strength knight =====
+var LGM=null,legion=[],LGMAX=MOB?8:12;
+function lgMats(){if(!LGM)LGM={met:std(0xd2d8e0,.3,.9),trim:std(0xe6b34a,.25,1,{emissive:L(0xffe08a),emissiveIntensity:.4}),cloth:std(0x7a1420,.85,0,{side:W.DoubleSide}),
+ eye:new W.MeshBasicMaterial({color:0xffe08a}),aura:new W.SpriteMaterial({map:glowT,color:0xffe08a,transparent:true,opacity:.35,depthWrite:false,blending:W.AdditiveBlending})};return LGM}
+function legionColors(A){const m=lgMats();m.met.color.copy(L(A.st));m.trim.color.copy(L(A.tr));m.trim.emissive.copy(L(A.gl));m.cloth.color.copy(L(A.cl));m.eye.color.set(A.gl);m.aura.color.set(A.gl)}
+function spiritKnight(){const m=lgMats(),g=new W.Group(),b=new W.Group();g.add(b);
+ scl(mk(torsoG,m.met,0,1.34,0,b),.36,.7,.28);ns(scl(mk(box,m.trim,0,1.38,.27,b),.08,.5,.04));scl(mk(cone,m.cloth,0,.82,0,b),.48,.6,.44);
+ for(const s2 of[-1,1]){scl(mk(new W.SphereGeometry(1,14,8,0,Math.PI*2,0,Math.PI/2),m.met,s2*.42,1.66,0,b),.24,.18,.24);ns(scl(mk(cone,m.trim,s2*.48,1.86,0,b),.04,.2,.04)).rotation.z=-s2*.6}
+ const hd=new W.Group();hd.position.set(0,1.96,0);b.add(hd);scl(mk(sph,m.met,0,0,0,hd),.24,.27,.25);
+ ns(scl(mk(box,m.eye,0,-.01,.22,hd),.3,.05,.05));scl(mk(cone,m.trim,0,.32,-.04,hd),.05,.28,.05);
+ const cp=mk(new W.PlaneGeometry(.8,1.2),m.cloth,0,1.05,-.35,b);cp.rotation.x=.12;
+ const armL=limb2(b,-.44,1.6,.68,.085,m.met,m.met,'hand',m.trim),armR=limb2(b,.44,1.6,.68,.085,m.met,m.met,'hand',m.trim),legL=limb2(b,-.16,.95,.95,.1,m.met,m.met,'foot',m.trim),legR=limb2(b,.16,.95,.95,.1,m.met,m.met,'foot',m.trim);
+ scl(mk(box,m.trim,0,-.7,.7,armR),.07,.05,1.3);const sh=scl(mk(cyl,m.met,-.1,-.45,.05,armL),.34,.06,.34);sh.rotation.z=Math.PI/2;
+ const au=new W.Sprite(m.aura);au.position.y=1.2;au.scale.setScalar(2.8);b.add(au);
+ g.scale.setScalar(1.05);return{g,b,armL,armR,legL,legR,hd,mats:[m.met]}}
+function legionSize(){return Math.max(0,LV-50)}
+function legionSync(){const n=legionSize(),want=Math.min(n,LGMAX),el=$('lgn');
+ if(el){el.style.display=n?'block':'none';el.textContent=`Ruh qo'shini: ${n}`+(n>want?` (maydonda ${want})`:'')}
+ while(legion.length<want){const i=legion.length,row=Math.floor(i/4)+1,col=i%4-1.5;
+  const a=addAlly('',spiritKnight,{x:px-Math.sin(rot)*(2+row*2.2)+rnd(-1,1),z:pz-Math.cos(rot)*(2+row*2.2)+rnd(-1,1),fw:-(1.5+row*2.2),sd:col*1.9,lh:2.6,spd:12,dmg:120,base:120,rng:2.4,cdr:1,comp:1,legion:1,fxc:null,bld:1});
+  S.remove(a.lb);a.lb=new W.Object3D();legion.push(a);
+  if(typeof run!=='undefined'&&run){const y=GY(a.x,a.z);fx(a.x,y+1.5,a.z,ARM[armorTier%10].gl,6,.9);for(let k=0;k<10;k++)fx(a.x,y+k*1.2,a.z,ARM[armorTier%10].gl,1.6,.7)}}
+ while(legion.length>want){const a=legion.pop();S.remove(a.g);const i=allies.indexOf(a);if(i>=0)allies.splice(i,1)}}
 // ===== max level only for the owner (or the secret code) =====
 var OWNER=false;
 function isMax(){if(OWNER)return true;try{return localStorage.getItem('sv_max')==='1'}catch(e){return false}}
@@ -1288,7 +1311,7 @@ function setMax(silent){LV=999;XP=0;stats();hp=MH;hpUI();lvUI();if(typeof releve
 const SK='sv_save1';let dbDoc=null,dbBusy=false,lastSave='';
 for(const b of builds)for(const m of b.mats)m.userData.c0=m.color.clone();
 function snap(){return{v:1,t:Date.now(),LV,XP,BD,got,cr:crystals.map(c=>c.on?1:0),px:Math.round(px*10)/10,pz:Math.round(pz*10)/10,hl:heroes.map(h=>[h.lv,h.xp]),wp:WPS.map(w=>w.on?1:0),comp:COMPS.slice()}}
-function applySave(o){if(!o||o.v!==1)return;(o.comp||[]).forEach(st=>joinComp(st,true));(o.wp||[]).forEach((v,i)=>{if(v&&WPS[i]&&!WPS[i].on)unlockWp(WPS[i],true)});LV=o.LV|0||1;XP=o.XP|0;BD=o.BD|0;got=o.got|0;if(isMax())LV=999;else if(LV>=999){LV=1;XP=0;BD=0}
+function applySave(o){if(!o||o.v!==1)return;(o.comp||[]).forEach(st=>joinComp(st,true));(o.wp||[]).forEach((v,i)=>{if(v&&WPS[i]&&!WPS[i].on)unlockWp(WPS[i],true)});LV=o.LV|0||1;XP=o.XP|0;BD=o.BD|0;got=o.got|0;if(isMax())LV=999;
  (o.cr||[]).forEach((v,i)=>{const c=crystals[i];if(c){c.on=!!v;c.gp.visible=!!v;c.rsp=v?0:180}});
  if(typeof o.px==='number'&&isFinite(o.px)&&H(o.px,o.pz)>WL-1){px=o.px;pz=o.pz;py=GY(px,pz)}
  (o.hl||[]).forEach(([l,x],i)=>{const h=heroes[i];if(h){h.lv=l|0||1;h.xp=x|0;heroStats(h);h.hp=h.max}});
@@ -1598,7 +1621,7 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(clk.getDelta(),.05
  sun.position.set(px+SUN.x,py+SUN.y,pz+SUN.z);sun.target.position.set(px,py,pz);
  R.render(S,C)}
 C.position.set(px-9,GY(px,pz)+5,pz);if(isMax())LV=999;stats();hp=MH;hpUI();lvUI();relevelAll();relevelReady=1;
-(async()=>{try{if(!window.claude||!claude.use)return;const u=await claude.use('user');if(u&&await u.isOwner()){OWNER=true;setMax(true)}}catch(e){}})();grassStep(true);
+(async()=>{try{if(!window.claude||!claude.use)return;const u=await claude.use('user');if(u&&await u.isOwner()){OWNER=true;try{localStorage.setItem('sv_max','1')}catch(e){}setMax(true)}}catch(e){}})();grassStep(true);
 $('hq').textContent='Grafika: '+(HQ?'HD':'Tez');$('hq').addEventListener('pointerdown',e=>{e.stopPropagation();HQ=!HQ;try{localStorage.setItem('sv_hq',HQ?'1':'0')}catch(_){}setQ();$('hq').textContent='Grafika: '+(HQ?'HD':'Tez')});$('load').remove();loop();
 addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()});
 }

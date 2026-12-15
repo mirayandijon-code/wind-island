@@ -20,12 +20,13 @@ html,body{height:100%;overflow:hidden;background:#9cc3e0;font-family:'Baloo 2',s
 #toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);color:#fff;font-weight:800;font-size:20px;text-shadow:0 2px 6px #000c;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
 #joy{position:fixed;left:22px;bottom:26px;width:136px;height:136px;border-radius:50%;background:#ffffff26;border:2px solid #ffffff90}
 #knob{position:absolute;left:43px;top:43px;width:50px;height:50px;border-radius:50%;background:#fffe;box-shadow:0 2px 8px #0005}
-#btns{position:fixed;right:16px;bottom:22px;display:grid;grid-template-areas:"sk dash" "jump atk";gap:12px;align-items:center;justify-items:center}
+#btns{position:fixed;right:16px;bottom:22px;display:grid;grid-template-areas:"fly sk dash" ". jump atk";gap:12px;align-items:center;justify-items:center}
 #btns button{position:relative;display:grid;place-items:center;padding:0;border:3px solid #fff;color:#fff;font:800 14px 'Baloo 2',sans-serif;border-radius:50%;width:64px;height:64px;background:#00000066;touch-action:none}#btns svg{pointer-events:none}
 .cdn{position:absolute;inset:0;display:grid;place-items:center;font:800 22px 'Baloo 2',sans-serif;color:#fff;text-shadow:0 2px 4px #000;pointer-events:none}#bSk.cd svg{opacity:.3;filter:grayscale(1)}
 #btns button:active{transform:scale(.92)}
 #bAtk{grid-area:atk;width:92px!important;height:92px!important;background:#b8322a!important;font-size:18px!important}
 #bSk{grid-area:sk;background:radial-gradient(circle at 50% 35%,#ffe38a,#d08f1e)!important;color:#3a2606!important;font-size:12px!important;line-height:1.05;border-color:#fff3c0!important;box-shadow:0 0 14px #ffc04088}#bSk.cd{background:#00000088!important;box-shadow:none}
+#bFly{grid-area:fly}#bFly.on{background:#3a8ad8!important;box-shadow:0 0 14px #8fd0ff}
 #bJmp{grid-area:jump}#bDash{grid-area:dash}
 #ov{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(160deg,#2c4a66e6,#121c2af2);color:#fff;text-align:center;padding:24px}
 #ov h1{font-size:clamp(38px,9vw,56px);line-height:1.05;font-weight:800;color:#f3d27a;text-shadow:0 4px 0 #5a3d0a}
@@ -65,7 +66,7 @@ html,body{height:100%;overflow:hidden;background:#9cc3e0;font-family:'Baloo 2',s
 <div id="bmTip"><b id="bmTN"></b><span id="bmTS"></span><button id="bmGo">Teleport</button></div></div>
 <div id="toast"></div>
 <div id="joy"><div id="knob"></div></div>
-<div id="btns"><button id="bSk" aria-label="Oltin qilich"><svg viewBox="0 0 48 48" width="70%" height="70%" aria-hidden="true"><circle cx="24" cy="22" r="17" fill="#fff3c0" opacity=".35"/><path d="M24 3l5 7-2 22h-6l-2-22z" fill="#fff8e0" stroke="#7a4a00" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 32h22" stroke="#7a4a00" stroke-width="4.5" stroke-linecap="round"/><path d="M24 34v8" stroke="#5a2a14" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="44" r="2.6" fill="#7a4a00"/></svg><span class="cdn"></span></button><button id="bDash" aria-label="Tezlik"><svg viewBox="0 0 48 48" width="62%" height="62%" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14l12 10-12 10"/><path d="M30 14l12 10-12 10" opacity=".7"/><path d="M6 18h8M4 24h10M6 30h8" opacity=".8"/></svg></button><button id="bJmp" aria-label="Sakrash"><svg viewBox="0 0 48 48" width="62%" height="62%" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 38V12M14 22l10-10 10 10"/><path d="M14 42h20" opacity=".6"/></svg></button><button id="bAtk" aria-label="Zarba"><svg viewBox="0 0 48 48" width="62%" height="62%" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 36 34 14l4-6-6 4-22 22"/><path d="M9 33l6 6M7 41l4-4"/><path d="M40 22c2 8-2 16-10 19" stroke="#ffd860" opacity=".9"/></svg></button></div>
+<div id="btns"><button id="bSk" aria-label="Oltin qilich"><svg viewBox="0 0 48 48" width="70%" height="70%" aria-hidden="true"><circle cx="24" cy="22" r="17" fill="#fff3c0" opacity=".35"/><path d="M24 3l5 7-2 22h-6l-2-22z" fill="#fff8e0" stroke="#7a4a00" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 32h22" stroke="#7a4a00" stroke-width="4.5" stroke-linecap="round"/><path d="M24 34v8" stroke="#5a2a14" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="44" r="2.6" fill="#7a4a00"/></svg><span class="cdn"></span></button><button id="bFly" aria-label="Uchish"><svg viewBox="0 0 48 48" width="66%" height="66%" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 30c-6-10-14-14-20-14 4 4 5 8 6 12 3-2 6-2 8 0 1-3 3-4 6 2z"/><path d="M24 30c6-10 14-14 20-14-4 4-5 8-6 12-3-2-6-2-8 0-1-3-3-4-6 2z"/><path d="M24 30v10" opacity=".7"/></svg></button><button id="bDash" aria-label="Tezlik"><svg viewBox="0 0 48 48" width="62%" height="62%" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14l12 10-12 10"/><path d="M30 14l12 10-12 10" opacity=".7"/><path d="M6 18h8M4 24h10M6 30h8" opacity=".8"/></svg></button><button id="bJmp" aria-label="Sakrash"><svg viewBox="0 0 48 48" width="62%" height="62%" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 38V12M14 22l10-10 10 10"/><path d="M14 42h20" opacity=".6"/></svg></button><button id="bAtk" aria-label="Zarba"><svg viewBox="0 0 48 48" width="62%" height="62%" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 36 34 14l4-6-6 4-22 22"/><path d="M9 33l6 6M7 41l4-4"/><path d="M40 22c2 8-2 16-10 19" stroke="#ffd860" opacity=".9"/></svg></button></div>
 <div id="ov"><div><h1 id="ovT">Shamol vodiysi</h1><p id="ovP">Mahluqlarni yenging, sandiqlarni oching va darajangizni oshiring!</p><input id="nm" maxlength="14" placeholder="Ismingizni yozing" autocomplete="off" enterkeyhint="go"><br><button id="ovB">Start</button></div></div>
 <style>
 #talk{display:none;position:fixed;left:50%;bottom:190px;transform:translateX(-50%);width:min(440px,calc(100% - 32px));background:#141a24e6;color:#fff;border:2px solid #e6b34a;border-radius:14px;padding:10px 16px;pointer-events:none}
@@ -742,13 +743,13 @@ function warAnim(t,dt){
   for(const m of b.mats)m.emissive.setHex(b.fl>0?0x442222:0)}
  for(const f of flags){const p=f.geometry.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i);p.setZ(i,Math.sin(x*2.2-t*5)*.2*(x+1.2)/2.4)}p.needsUpdate=true}
  mapT-=dt;if(mapT<=0){mapT=.25;drawMap()}}
-function die(){pDead=true;respT=6;hp=0;hpUI();P.visible=false;toast(`Siz yiqildingiz — daraja ${LV} saqlanib qoladi`);try{save()}catch(e){}}
+function die(){pDead=true;flying=false;respT=6;hp=0;hpUI();P.visible=false;toast(`Siz yiqildingiz — daraja ${LV} saqlanib qoladi`);try{save()}catch(e){}}
 
 // ===== levels =====
 let LV=1,XP=0,BD=0,MH=500,SPD=7;
 const XPV={rabbit:5,deer:8,wolf:20,skeleton:25,demon:30,mage:35,bear:45,golem:120,kraken:600,sword:15,archer:15,heavy:40,tower:300,keep:2000,crystal:50,hero:150,king:8000,final:250000,dragon_fire:3000,dragon_ice:3000,dragon_poison:3000,dragon_storm:3000,dragon_gold:3000,guard:60,citizen:5};
 const need=l=>Math.round(120+l*80+l*l*1.6);
-function stats(){MH=500+(LV-1)*60;PD=40+(LV-1)*12+BD;SPD=7+Math.min(3,(LV-1)*.05);const at=Math.floor((LV-1)/5);if(at*2+(LV>=999?1:0)!==armorKey)applyArmor(at);if(typeof legionSync==='function')legionSync()}
+function stats(){MH=500+(LV-1)*120;PD=Math.round((40+(LV-1)*24+BD)*wpnFor(LV).m);SPD=7+Math.min(3,(LV-1)*.05);const at=Math.floor((LV-1)/5);if(at*2+(LV>=999?1:0)!==armorKey)applyArmor(at);if(typeof legionSync==='function')legionSync()}
 function lvUI(){$('lvn').textContent=LV;$('xp').style.width=(LV>=999?100:XP/need(LV)*100)+'%';$('xpn').textContent=LV>=999?'MAX':XP+' / '+need(LV)}
 function gainXP(k,mul=1){const v=Math.max(1,Math.round((XPV[k]||10)*mul));if(LV>=999)return;XP+=v;let up=false;
  while(LV<999&&XP>=need(LV)){XP-=need(LV);LV++;up=true}
@@ -846,10 +847,10 @@ function hitEnt(e,dmg,src){if(e.dead)return;e.hp-=dmg;e.fl=.15;e.ag=8;const dx=e
 function credit(src,k,m=1){if(!src)gainXP(k,m);else if(src.isH)heroXP(src,k);else if(src.ally)gainXP(k,.3*m)}
 function hitAny(tg,dmg,src){if(!tg)return;if(tg.sp)hitEnt(tg,dmg,src);else if(tg.kraken)krakenHit(tg,dmg,src);else if(tg.kf)kHit(tg,dmg,src);else if(tg.fb)fbHit(dmg,src);else dealDmg(tg,dmg,src)}
 function krakenStep(dt){for(const K of krakens){
- if(K.dead){K.sink+=dt;K.rt-=dt;if(K.rt<=0){K.dead=false;K.max=Math.round(2400*fac(LV+1));K.hp=K.max;K.sink=0;K.bar.visible=true}continue}
+ if(K.dead){K.sink+=dt;K.rt-=dt;if(K.rt<=0){K.dead=false;K.max=Math.round(1600*fac(LV+1));K.hp=K.max;K.sink=0;K.bar.visible=true}continue}
  K.cd-=dt;K.fl-=dt;const d=Math.hypot(px-K.x,pz-K.z)||1;
  if(!pDead&&d<18&&K.cd<=0){K.cd=2.4;let bi=0,bd=1e9;K.tents.forEach((t,i)=>{if(t.sl>0)return;const dd=Math.hypot(px-K.x-Math.cos(t.a)*3,pz-K.z-Math.sin(t.a)*3);if(dd<bd){bd=dd;bi=i}});K.tents[bi].sl=1;K.tents[bi].hit=false}
- for(const t of K.tents)if(t.sl>0){t.sl-=dt*1.1;if(!t.hit&&t.sl<.45){t.hit=true;if(!pDead&&Math.hypot(px-K.x,pz-K.z)<16)hurt(Math.round(35*dmf(LV+1)),(px-K.x)/d*.6,(pz-K.z)/d*.6,'Kraken')}}}}
+ for(const t of K.tents)if(t.sl>0){t.sl-=dt*1.1;if(!t.hit&&t.sl<.45){t.hit=true;if(!pDead&&Math.hypot(px-K.x,pz-K.z)<16)hurt(Math.round(22*dmf(LV+1)),(px-K.x)/d*.6,(pz-K.z)/d*.6,'Kraken')}}}}
 const kv=new W.Vector3();
 function krakenAnim(t){krakens.forEach((K,ki)=>{
  const far=Math.hypot(px-K.x,pz-K.z)>110;K.g.visible=!far;if(far)return;
@@ -1360,7 +1361,7 @@ function chaosModel(){const g=new W.Group(),b=new W.Group();g.add(b);
  const bl=scl(mk(cone,gd,0,0,-.45,p),.28,.55,.05);bl.rotation.x=-Math.PI/2;
  const au=new W.Sprite(new W.SpriteMaterial({map:glowT,color:0x8a1010,transparent:true,opacity:.45,depthWrite:false,blending:W.AdditiveBlending}));au.position.y=2.2;au.scale.setScalar(9);b.add(au);
  g.scale.setScalar(5.2);S.add(g);return{g,b,armL,armR,legL,legR,hd,jaw,wings,tail,halo,mats:[sk,sc]}}
-const FB=Object.assign({n:'Abadiy Xaos',lv:1000,x:FBP.x,z:FBP.z,r:5,hp:25e6,max:25e6,dead:false,rt:0,cd:3,bc:6,sc:15,at:0,fl:0,rot:0,fb:1,act:false,slam:0,br:0,brn:0,dy:0,ph:0,mv:0},chaosModel());
+const FB=Object.assign({n:'Abadiy Xaos',lv:1000,x:FBP.x,z:FBP.z,r:5,hp:15e6,max:15e6,dead:false,rt:0,cd:3,bc:6,sc:15,at:0,fl:0,rot:0,fb:1,act:false,slam:0,br:0,brn:0,dy:0,ph:0,mv:0},chaosModel());
 FB.hy=0;
 function fbHit(dmg,src){if(FB.dead||FB.dy>0)return;FB.hp-=dmg;FB.fl=.15;
  if(FB.hp<=0){FB.hp=0;FB.dy=2.5;shake=1;hitStop=.3;toast('ABADIY XAOS YENGILDI!');
@@ -1373,7 +1374,7 @@ function fbStep(dt){
  if(!act){const dx=FBP.x-FB.x,dz=FBP.z-FB.z,d=Math.hypot(dx,dz);if(d>1){FB.x+=dx/d*3*dt;FB.z+=dz/d*3*dt;FB.rot=Math.atan2(dx,dz);FB.mv=3}FB.hp=Math.min(FB.max,FB.hp+FB.max*.01*dt);return}
  bossShown=FB;const dx=px-FB.x,dz=pz-FB.z,d=Math.hypot(dx,dz)||1;FB.rot+=Math.atan2(Math.sin(Math.atan2(dx,dz)-FB.rot),Math.cos(Math.atan2(dx,dz)-FB.rot))*Math.min(1,dt*2.5);
  if(d>9){const nx=FB.x+dx/d*3.6*dt,nz=FB.z+dz/d*3.6*dt;if(Math.hypot(nx-FBP.x,nz-FBP.z)<FBP.r-8){FB.x=nx;FB.z=nz;FB.mv=3.6}}
- const DM=Math.round(150*dmf(1000)*.55);
+ const DM=Math.round(150*dmf(1000)*.35);
  if(d<12&&FB.cd<=0){FB.cd=3.2;FB.at=.9;FB.slam=.55}
  if(FB.slam>0){FB.slam-=dt;if(FB.slam<=0){const ix=FB.x+Math.sin(FB.rot)*6,iz=FB.z+Math.cos(FB.rot)*6,iy=GY(ix,iz);fx(ix,iy+1,iz,0xff4010,16,.6);fx(ix,iy+1,iz,0xffd060,7,.35);burst(ix,iy+.5,iz,50,14,1);shake=.7;
   const grp=new W.Group();grp.position.set(ix,iy+.2,iz);S.add(grp);const rm=new W.Mesh(new W.RingGeometry(1,1.8,48),new W.MeshBasicMaterial({color:0xff5a20,transparent:true,blending:W.AdditiveBlending,depthWrite:false,side:W.DoubleSide}));rm.rotation.x=-Math.PI/2;grp.add(rm);arcs.push({grp,t:0,life:.6,big:true});
@@ -1392,6 +1393,32 @@ function fbAnim(t,dt){if(FB.dead)return;const vis=Math.hypot(px-FB.x,pz-FB.z)<32
  for(const m of FB.mats)m.emissive.setHex(FB.fl>0?0x662222:0);
  if(Math.random()<.5){const a2=Math.random()*6.283;emit(FB.x+Math.cos(a2)*4,GY(FB.x,FB.z)+rnd(2,14),FB.z+Math.sin(a2)*4,0,rnd(1,3),0,rnd(.6,1.2),1)}}
 
+
+// ===== weapons change with level; flight wings =====
+var flying=false,flyH=6,wpnKey='';
+const WPN=[{lv:1,n:'Qilich',m:1,r:0},{lv:50,n:'Klaymor',m:1.15,r:.5},{lv:150,n:'Jang boltasi',m:1.3,r:.4},{lv:300,n:'Alebarda',m:1.45,r:1.2},{lv:500,n:'Jang bolg\'asi',m:1.6,r:.6},{lv:800,n:'O\'roq',m:1.8,r:1.4},{lv:999,n:'Zulmat qilichi',m:2.2,r:1.2}];
+function wpnFor(l){let w=WPN[0];for(const q of WPN)if(l>=q.lv)w=q;return w}
+let wpnG=null;
+function buildWeapon(w){const par=blade.parent;if(!par)return;for(const c of par.children)if(c!==wpnG&&c.isMesh&&Math.abs(c.position.y-blade.position.y)<.02)c.visible=false;
+ if(wpnG){par.remove(wpnG)}wpnG=new W.Group();wpnG.position.set(0,blade.position.y,0);par.add(wpnG);
+ const met=std(0xdfe6ee,.15,1,{emissive:L(0x222222)}),dark=std(0x1a1420,.3,.8,{emissive:L(0x3a1060),emissiveIntensity:.8}),wood=std(0x4a2e1a,.7),tr=goldM,glw=new W.MeshBasicMaterial({color:0xb060ff});
+ const B=(m,x,y,z,sx,sy,sz)=>scl(mk(box,m,x,y,z,wpnG),sx,sy,sz),Cy=(m,z,l,r)=>{const c=scl(mk(cyl,m,0,0,z,wpnG),r,l,r);c.rotation.x=Math.PI/2;return c};let tip=1.5,base=-.1;
+ if(w.n==='Qilich'){Cy(wood,-.05,.35,.045);B(tr,0,0,.12,.4,.08,.08);B(met,0,0,.85,.11,.05,1.45);tip=1.55}
+ else if(w.n==='Klaymor'){Cy(wood,-.2,.6,.05);B(tr,0,0,.12,.7,.09,.1);B(met,0,0,1.3,.17,.05,2.3);ns(B(tr,0,0,.25,.06,.06,.2));tip=2.4}
+ else if(w.n==='Jang boltasi'){Cy(wood,.5,1.6,.05);for(const s2 of[-1,1]){const h=scl(mk(new W.CylinderGeometry(.5,.5,.05,20,1,false,0,Math.PI),met,s2*.05,0,1.15,wpnG),1,1,1);h.rotation.set(0,0,Math.PI/2);h.rotation.y=s2>0?0:Math.PI}B(tr,0,0,1.15,.14,.14,.2);tip=1.65}
+ else if(w.n==='Alebarda'){Cy(wood,.9,2.6,.045);const h=scl(mk(new W.CylinderGeometry(.45,.45,.05,20,1,false,0,Math.PI),met,.0,0,1.85,wpnG),1,1,1);h.rotation.z=Math.PI/2;ns(scl(mk(cone,met,0,0,2.45,wpnG),.08,.6,.08)).rotation.x=Math.PI/2;tip=2.7}
+ else if(w.n==="Jang bolg'asi"){Cy(wood,.55,1.6,.055);B(met,0,0,1.35,.5,.5,.8);B(tr,0,0,1.35,.54,.54,.12);for(const s2 of[-1,1])ns(scl(mk(cone,met,s2*.32,0,1.35,wpnG),.08,.25,.08)).rotation.z=-s2*Math.PI/2;tip=1.75}
+ else if(w.n==="O'roq"){Cy(dark,.9,2.4,.045);const bl=mk(new W.TorusGeometry(.8,.06,6,24,Math.PI*.9),met,0,0,2.1,wpnG);bl.scale.set(1,1,.4);bl.rotation.set(0,Math.PI/2,0);tip=2.2}
+ else{Cy(dark,-.2,.55,.055);B(dark,0,0,.12,.75,.12,.14);B(dark,0,0,1.35,.2,.06,2.4);B(glw,0,0,1.35,.04,.065,2.35);for(let i=0;i<5;i++)ns(scl(mk(cone,dark,.13,0,.6+i*.42,wpnG),.04,.18,.04)).rotation.z=-Math.PI/2;
+  const g2=new W.Sprite(new W.SpriteMaterial({map:glowT,color:0xb060ff,transparent:true,opacity:.6,depthWrite:false,blending:W.AdditiveBlending}));g2.position.z=1.4;g2.scale.set(1.2,1.2,1);wpnG.add(g2);tip=2.55}
+ wpnG.traverse(o=>{if(o.isMesh)o.castShadow=true});wpnG.add(tipM,baseM);tipM.position.set(0,0,tip);baseM.position.set(0,0,base)}
+function weaponStep(){const w=wpnFor(LV);if(w.n===wpnKey||!blade.parent||!armR.userData.fx)return;const first=!wpnKey;wpnKey=w.n;buildWeapon(w);if(!first&&run){toast(`Yangi qurol: ${w.n}!`);fx(px,py+1.4,pz,0xffe08a,4,.6)}}
+const flyW=new W.Group();P.add(flyW);flyW.visible=false;
+{const fm=new W.MeshBasicMaterial({color:0xcfe8ff,transparent:true,opacity:.75,blending:W.AdditiveBlending,depthWrite:false,side:W.DoubleSide});
+ for(const s2 of[-1,1]){const wg=new W.Group();wg.position.set(s2*.2,1.65,-.36);flyW.add(wg);for(let k=0;k<6;k++){const f=mk(new W.PlaneGeometry(.26,1.5-k*.15),fm,s2*(.3+k*.3),.25-k*.12,0,wg);f.rotation.z=-s2*(.55+k*.2);f.castShadow=false}flyW['w'+s2]=wg}}
+function flyWingsAnim(t){weaponStep();const bat=armorFX.wings.length>0;flyW.visible=flying&&!bat;const f=Math.sin(t*(flying?9:2.2));
+ if(flyW.visible){flyW.w1.rotation.y=.4+f*.5;flyW['w-1'].rotation.y=-.4-f*.5}
+ if(flying)for(const w of armorFX.wings)w.wg.rotation.y=w.s*(.35+f*.45)}
 // ===== spirit legion: after level 50 every level-up adds one boss-strength knight =====
 var LGM=null,legion=[],LGMAX=MOB?8:12;
 function lgMats(){if(!LGM)LGM={met:std(0xd2d8e0,.3,.9),trim:std(0xe6b34a,.25,1,{emissive:L(0xffe08a),emissiveIntensity:.4}),cloth:std(0x7a1420,.85,0,{side:W.DoubleSide}),
@@ -1451,21 +1478,22 @@ addEventListener('visibilitychange',()=>{if(document.hidden&&run)save()});addEve
 const fac=l=>(40+12*(l-1))/40,dmf=l=>(500+60*(l-1))/500;
 function smallLabel(t,col){const c=document.createElement('canvas');c.width=256;c.height=48;const x=c.getContext('2d');x.font="800 30px 'Baloo 2',sans-serif";x.textAlign='center';x.textBaseline='middle';
  x.lineWidth=6;x.strokeStyle='rgba(0,0,0,.8)';x.strokeText(t,128,25);x.fillStyle=col;x.fillText(t,128,25);const tx=new W.CanvasTexture(c);const sp=new W.Sprite(new W.SpriteMaterial({map:tx,transparent:true,depthWrite:false}));sp.scale.set(2.2,.41,1);S.add(sp);return sp}
-function scaleEnt(e){const sp=e.sp,lv=sp.fixed?sp.fixed-Math.floor(Math.random()*6):Math.max(1,LV+Math.round(rnd(-4.4,.4)));e.lv=lv;e.mhp=Math.round(sp.hp*fac(lv)*.6);e.hp=e.mhp;e.dm=dmf(lv)*.55;e.xm=1+.12*(lv-1);
+function scaleEnt(e){const sp=e.sp,lv=sp.fixed?sp.fixed-Math.floor(Math.random()*6):Math.max(1,LV+Math.round(rnd(-4.4,.4)));e.lv=lv;e.mhp=Math.round(sp.hp*fac(lv)*.4);e.hp=e.mhp;e.dm=dmf(lv)*.35;e.xm=1+.12*(lv-1);
  if(e.lb){S.remove(e.lb);e.lb.material.map.dispose();e.lb.material.dispose()}e.lb=smallLabel(`[${lv}] ${sp.n}`,lv>=LV+2?'#ff7a6a':lv<=LV-2?'#cfcfcf':sp.host?'#ffe08a':'#bff0c0');e.lb.visible=false}
-function scaleFolk(f){const lv=LV+(f.kind==='king'?3:f.kind==='guard'?1:0);if(!f.bmax){f.bmax=f.max;f.bdmg=f.dmg}f.lv=lv;f.max=Math.round(f.bmax*fac(lv)/2.2);f.hp=f.max;f.dmg=Math.round(f.bdmg*dmf(lv)*.55)}
-function relevelAll(){for(const e of ents)scaleEnt(e);for(const f of kfolk)scaleFolk(f);for(const K of krakens){K.max=Math.round(2400*fac(LV+1));K.hp=K.max}}
+function scaleFolk(f){const lv=LV+(f.kind==='king'?3:f.kind==='guard'?1:0);if(!f.bmax){f.bmax=f.max;f.bdmg=f.dmg}f.lv=lv;f.max=Math.round(f.bmax*fac(lv)/3.5);f.hp=f.max;f.dmg=Math.round(f.bdmg*dmf(lv)*.35)}
+function relevelAll(){for(const e of ents)scaleEnt(e);for(const f of kfolk)scaleFolk(f);for(const K of krakens){K.max=Math.round(1600*fac(LV+1));K.hp=K.max}}
 function relevelFar(){for(const e of ents)if(!e.dead&&Math.hypot(e.x-px,e.z-pz)>45)scaleEnt(e);for(const f of kfolk)if(!f.dead&&f.k.angry<=0)scaleFolk(f)}
 var relevelReady;
 function hpUI(){$('hp').style.width=Math.max(0,hp)/MH*100+'%';$('hpn').textContent=Math.max(0,Math.round(hp))+' / '+MH}
 function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.opacity=0,1600)}
-function jump(){if(run&&onG){vy=10.5;onG=false}}
+function jump(){if(!run)return;if(flying){flyH=Math.min(45,flyH+5);return}if(onG){vy=10.5;onG=false}}
+function toggleFly(){if(!run||pDead)return;flying=!flying;if(flying){flyH=Math.max(4,flyH);onG=false;fx(px,py+1,pz,0xcfe8ff,4,.5);toast('Uchish! Sakrash tugmasi — balandroq')}else{vy=-2;toast('Qo\'nish')}}
 function dash(){if(run&&dashCd<=0){dashT=.25;dashCd=.9}}
 function hurt(d,nx,nz,who){if(hurtT>0||!run||pDead)return;hp-=d;hurtT=.6;kbx=nx*10;kbz=nz*10;vy=4;onG=false;hpUI();toast(who+' hujumi: -'+d);
  if(hp<=0)die()}
 function attack(){if(!run||pDead)return;if(atkT>.08){atkQ=true;return}
  combo=(t-lastAtk<.75&&combo<3)?combo+1:1;lastAtk=t;atkDur=combo===3?.45:.28;atkT=atkDur;glow.material.opacity=.7;
- const mul=combo===3?2:combo===2?1.2:1,D=Math.round(PD*mul),RB=combo===3?1.3:0;
+ const mul=combo===3?2:combo===2?1.2:1,D=Math.round(PD*mul),RB=(combo===3?1.3:0)+wpnFor(LV).r;
  const fx=Math.sin(rot),fz=Math.cos(rot);if(combo===3){kbx+=fx*9;kbz+=fz*9}
  slashArc(combo);let hits=0;const HF=(x,z,big)=>{hits++;hitFX(x,z,D,combo===3)};
  for(const e of ents){if(e.dead)continue;const dx=e.x-px,dz=e.z-pz,d=Math.hypot(dx,dz)||.01,r=(e.type==='bear'?3.3:2.9)+RB;
@@ -1479,9 +1507,9 @@ function attack(){if(!run||pDead)return;if(atkT>.08){atkQ=true;return}
  if(!FB.dead&&Math.hypot(FB.x-px,FB.z-pz)<FB.r+3.2+RB){HF(px+fx*2.5,pz+fz*2.5);fbHit(D,null)}
  for(const h of heroes){if(h.dead||h.team!==1)continue;const dx=h.x-px,dz=h.z-pz,d=Math.hypot(dx,dz)||.01;if(d<2.9+RB&&(d<1.1||(dx*fx+dz*fz)/d>.2)){h.kx=dx/d*6;h.kz=dz/d*6;HF(h.x,h.z);heroHurt(h,D,null)}}
  if(hits){hitStop=combo===3?.11:.06;shake=combo===3?.35:.15}}
-addEventListener('keydown',e=>{if(e.target.id==='nm')return;keys[e.code]=true;if(e.code==='Space'){e.preventDefault();jump()}if(e.code==='KeyJ'||e.code==='KeyK')attack();if(e.code==='KeyQ'||e.code==='KeyL')skill();if(e.code==='KeyM'){mapOpen?closeMap():openMap()}if(e.code.startsWith('Shift'))dash()});
+addEventListener('keydown',e=>{if(e.target.id==='nm')return;keys[e.code]=true;if(e.code==='Space'){e.preventDefault();jump()}if(e.code==='KeyJ'||e.code==='KeyK')attack();if(e.code==='KeyQ'||e.code==='KeyL')skill();if(e.code==='KeyF'){toggleFly();$('bFly').classList.toggle('on',flying)}if(e.code==='KeyM'){mapOpen?closeMap():openMap()}if(e.code.startsWith('Shift'))dash()});
 addEventListener('keyup',e=>keys[e.code]=false);
-for(const[id,f]of[['bSk',()=>skill()],['bAtk',attack],['bJmp',jump],['bDash',dash]])$(id).addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();f()});
+for(const[id,f]of[['bFly',()=>{toggleFly();$('bFly').classList.toggle('on',flying)}],['bSk',()=>skill()],['bAtk',attack],['bJmp',jump],['bDash',dash]])$(id).addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();f()});
 const joy=$('joy'),knob=$('knob');let jid=null;
 function joyMove(e){const r=joy.getBoundingClientRect();let dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;const l=Math.hypot(dx,dy),m=46;
  if(l>m){dx*=m/l;dy*=m/l}knob.style.transform=`translate(${dx}px,${dy}px)`;jx=dx/m;jy=dy/m}
@@ -1550,14 +1578,14 @@ function step(dt){
  let mx=0,mz=0;
  if(mag>.12){const tr=Math.atan2(dx,dz);let d=tr-rot;d=Math.atan2(Math.sin(d),Math.cos(d));rot+=d*Math.min(1,dt*14);const l=Math.hypot(dx,dz);mx=dx/l*mag;mz=dz/l*mag}
  if(dashT>0&&mag<=.12){mx=Math.sin(rot);mz=Math.cos(rot)}
- let sp=SPD*(dashT>0?2.8:1);if(H(px,pz)<WL-.5)sp*=.55;
+ let sp=SPD*(dashT>0?2.8:1)*(flying?1.7:1);if(H(px,pz)<WL-.5&&!flying)sp*=.55;
  px+=mx*sp*dt+kbx*dt;pz+=mz*sp*dt+kbz*dt;kbx*=.9;kbz*=.9;
  for(const t of trees){const ddx=px-t.x,ddz=pz-t.z,d=Math.hypot(ddx,ddz);if(d<t.r+.4&&d>0){px=t.x+ddx/d*(t.r+.4);pz=t.z+ddz/d*(t.r+.4)}}
  for(const w of walls){const hx=w.w/2+.4,hz=w.d/2+.4,ox=px-w.x,oz=pz-w.z;if(Math.abs(ox)<hx&&Math.abs(oz)<hz){const ex=hx-Math.abs(ox),ez=hz-Math.abs(oz);if(ex<ez)px+=Math.sign(ox)*ex;else pz+=Math.sign(oz)*ez}}
  PL.x=px;PL.z=pz;
  const rr=Math.hypot(px,pz);if(rr>WR+4){px*=(WR+4)/rr;pz*=(WR+4)/rr}
  PL.x=px;PL.z=pz;kPush(PL,true);px=PL.x;pz=PL.z;
- vy-=26*dt;py+=vy*dt;const gy=GY(px,pz);if(py<=gy){py=gy;vy=0;onG=true}
+ const gy=GY(px,pz);if(flying){const ty=gy+flyH;py+=(ty-py)*Math.min(1,dt*3);vy=0;onG=false;if(keys.ShiftLeft&&keys.KeyC)flyH=Math.max(2,flyH-dt*10)}else{vy-=26*dt;py+=vy*dt;if(py<=gy){py=gy;vy=0;onG=true}}
  walk+=dt*(mag>.12?12*Math.min(1.6,sp/7):0);
  for(const c of crystals){if(!c.on){c.rsp=(c.rsp||180)-dt;if(c.rsp<=0){c.on=true;c.gp.visible=true;c.rsp=0}continue}if(Math.hypot(c.x-px,c.z-pz)<1.6&&Math.abs(c.gp.position.y-py-1)<3){c.on=false;c.rsp=180;c.gp.visible=false;got++;$('cn').textContent=got;
   BD+=3;stats();hp=Math.min(MH,hp+50);hpUI();toast(`Kristall topildi (jami ${got}) — zarba kuchi ${PD}`);gainXP('crystal')}}
@@ -1664,7 +1692,7 @@ const GS=(()=>{const pv=new W.Group(),sw=new W.Group();pv.add(sw);
  const halo=new W.Sprite(new W.SpriteMaterial({map:glowT,color:0xffc040,transparent:true,opacity:0,depthWrite:false,blending:W.AdditiveBlending}));halo.position.y=2.8;halo.scale.set(4,8,1);sw.add(halo);
  sw.traverse(o=>{if(o.isMesh&&o!==gl)o.castShadow=true});pv.visible=false;S.add(pv);return{pv,sw,halo}})();
 let skT=-1,skCd=0,skHit=false,skLast='';
-function skill(){if(!run||pDead||skT>=0||skCd>0||mapOpen)return;skT=0;skCd=8;skHit=false;GS.pv.visible=true;
+function skill(){if(!run||pDead||skT>=0||skCd>0||mapOpen)return;skT=0;skCd=8;hp=Math.min(MH,hp+MH*.4);hpUI();fx(px,py+1.2,pz,0x7dff9a,4,.6);skHit=false;GS.pv.visible=true;
  let best=null,bd=14;const fxx=Math.sin(rot),fzz=Math.cos(rot);
  const look=(x,z)=>{const dx=x-px,dz=z-pz,d=Math.hypot(dx,dz);if(d<bd&&(d<4||(dx*fxx+dz*fzz)/d>-.2)){bd=d;best={x,z}}};
  for(const e of ents)if(!e.dead&&e.sp.host)look(e.x,e.z);for(const f of kfolk)if(!f.dead&&f.k.angry>0&&f.kind!=='res')look(f.x,f.z);for(const K of krakens)if(!K.dead)look(K.x,K.z);
@@ -1733,7 +1761,7 @@ function loop(){requestAnimationFrame(loop);const dt=Math.min(clk.getDelta(),.05
  uT.value=t;npcAnim(t);ring.rotation.y+=dt*.8;ring.rotation.x=Math.sin(t*.7)*.4;
  P.position.set(px,py,pz);P.rotation.y=rot+twist;P.visible=!pDead&&(hurtT<=0||Math.floor(t*14)%2===0);warAnim(t,dt);allyAnim(t,dt);krakenAnim(t);heroAnim();fxStep(dt);kAnim(t,dt);fbAnim(t,dt);
  if(lvRing.material.opacity>0){lvRing.material.opacity-=dt*.8;const k=1+(1-lvRing.material.opacity)*2.5;lvRing.scale.setScalar(k);lvRing.position.set(px,py+.2+(1-lvRing.material.opacity)*1.5,pz)}
- const sw=Math.sin(walk)*.7;legL.rotation.x=sw;legR.rotation.x=-sw;armL.rotation.x=-sw*.6;
+ const sw=flying?Math.sin(t*2)*.08:Math.sin(walk)*.7;legL.rotation.x=flying?.35+sw:sw;legR.rotation.x=flying?.2-sw:-sw;flyWingsAnim(t);armL.rotation.x=-sw*.6;
  heroSwing(sw);bendH(heroL);swordFX(t,dt);armorAnim(t);skillStep(dt);cape.rotation.x=.15+Math.min(.9,Math.abs(sw)*.5+(onG?0:.5));cape.rotation.z=Math.sin(t*3)*.04;
  glow.rotation.z=atkT>0?(1-atkT/atkDur)*2-1:0;
  for(const c of crystals)if(c.on){c.c.rotation.y+=dt*1.8;c.c.position.y=Math.sin(t*2+c.ph)*.25;c.pts.rotation.y-=dt*.6;c.pts.position.y=(t*.4+c.ph)%1*.6}

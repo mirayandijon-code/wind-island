@@ -1353,7 +1353,7 @@ function reset(){px=0;pz=0;py=GY(0,0);vy=0;hp=500;got=0;rot=Math.PI;yaw=0;
  for(const e of ents){e.dead=false;e.hp=e.sp.hp;e.g.visible=true;e.ag=0;if(Math.hypot(e.x,e.z)<20&&e.sp.host){const q=landSpot(30,{x:0,z:0});e.x=q.x;e.z=q.z}}
  $('cn').textContent=0;hpUI()}
 function over(t,m,b){run=false;$('ovT').textContent=t;$('ovP').textContent=m;$('ovB').textContent=b;$('ov').style.display='grid'}
-$('ovB').addEventListener('click',()=>{setName();if(MOB)try{document.documentElement.requestFullscreen().then(()=>screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}
+$('ovB').addEventListener('click',()=>{let maxed=false;if($('nm').value.trim().toUpperCase()==='MAX999'){LV=999;XP=0;stats();hp=MH;hpUI();lvUI();relevelAll();$('nm').value='Ritsar';maxed=true;setTimeout(()=>{toast('Maksimal daraja: 999!');try{save()}catch(e){}},700)}setName();if(MOB)try{document.documentElement.requestFullscreen().then(()=>screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}
  $('ov').style.display='none';run=true;toast(LV>1?`Xush kelibsiz! Daraja ${LV}`:"Teleportlarga yaqinlashib, ularni oching. Xarita uchun mini-xaritani bosing")});
 
 function upd(e,dt){

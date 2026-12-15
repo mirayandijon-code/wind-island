@@ -1224,6 +1224,10 @@ KD.forEach(k=>{const st=KSTY[k.style];WPS.push({n:st.n,d:st.race+" shahri, qirol
 function wSpot(x,z,minD){for(let k=0;k<60;k++){const X=x+rnd(-1,1)*k*1.5,Z=z+rnd(-1,1)*k*1.5;if(Math.hypot(X,Z)<WR-10&&H(X,Z)>WL+1.4&&!blocked(X,Z))return{x:X,z:Z}}return landSpot(minD||20,{x:0,z:0})}
 var STATPOS=ROADS.map((r,i)=>{const mx=(r.a.x+2*r.m.x+r.b.x)/4,mz=(r.a.z+2*r.m.z+r.b.z)/4,dx=r.b.x-r.a.x,dz=r.b.z-r.a.z,l=Math.hypot(dx,dz),p=wSpot(mx-dz/l*16,mz+dx/l*16);p.ry=Math.atan2(mx-p.x,mz-p.z);WPS.push({n:'Shamol haykali '+(i+1),d:"Qadimiy shamol ma'budasi haykali: jonni tiklaydi",x:p.x+Math.sin(p.ry)*6,z:p.z+Math.cos(p.ry)*6});return p});
 var TREEPOS=wSpot(-90,140);WPS.push({n:"Ming yillik daraxt",d:"Orolning eng qadimiy daraxti",x:TREEPOS.x+9,z:TREEPOS.z+9});
+var WHP=(()=>{let best=null,bv=1e9;for(let k=0;k<400;k++){const p=landSpot(45,{x:PLX,z:PLZ},170);if(Math.hypot(p.x-PLX,p.z-PLZ)>150)continue;let mn=1e9,mx=-1e9,ok=1;
+ for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){const x=p.x+i*9,z=p.z+j*8,h=H(x,z);if(h<WL+1.4||blocked(x,z))ok=0;mn=Math.min(mn,h);mx=Math.max(mx,h)}if(ok&&mx-mn<bv){bv=mx-mn;best={x:p.x,z:p.z,h:mx}}}
+ if(!best){const p=landSpot(60,{x:0,z:0});best={x:p.x,z:p.z,h:H(p.x,p.z)}}best.ry=Math.atan2(PLX-best.x,PLZ-best.z);return best})();
+WPS.push({n:'Oq saroy',d:"Katta oq saroy — ustunli ulkan bino",x:WHP.x+Math.sin(WHP.ry)*36,z:WHP.z+Math.cos(WHP.ry)*36});
 const wpCr=new W.OctahedronGeometry(1);
 for(const w of WPS){const g=new W.Group(),y=GY(w.x,w.z);g.position.set(w.x,y,w.z);S.add(g);w.g=g;
  const st=std(0x8a8f9a,.8,0,{map:stoneTex,bumpMap:stoneTex,bumpScale:1}),tr=std(0xc8d4e8,.3,.9);
@@ -1930,7 +1934,7 @@ function wBig(x){for(const o of ORBS)if(o.on){const[a,b]=w2s(o.x,o.z);x.fillStyl
  x.textAlign='center';x.textBaseline='middle';x.font="800 15px 'Baloo 2',sans-serif";
  const ic=(X,Z,t,c)=>{const[a,b]=w2s(X,Z);x.lineWidth=3;x.strokeStyle='#000c';x.strokeText(t,a,b);x.fillStyle=c;x.fillText(t,a,b)};
  for(const st of STAT)ic(st.x,st.z,'♆',st.on?'#7dffd8':'#aab');for(const d of DOMS)ic(d.x,d.z,'◎',d.cd>0?'#777':'#d090ff');for(const q of PUZ)if(!q.done)ic(q.x,q.z,'✦','#ffa040');
- for(const s of ISL)ic(s.x,s.z,'☁','#e8f4ff');for(const c of CAMPS)if(!c.open)ic(c.x,c.z+6,'⛺','#ffcf80')}
+ for(const s of ISL)ic(s.x,s.z,'☁','#e8f4ff');ic(WHP.x,WHP.z,'🏛','#ffffff');for(const c of CAMPS)if(!c.open)ic(c.x,c.z+6,'⛺','#ffcf80')}
 if(WSAVE){wApply(WSAVE);WSAVE=null}
 
 // ===== fire elemental companion =====
@@ -1961,6 +1965,36 @@ function fx2(x,y,z,c,s,l){try{fx(x,y,z,c,s,l)}catch(e){}}
 function feAnim(t,dt){FE.y=Math.max(GY(FE.x,FE.z),WL)+2+(flying?py-GY(px,pz):0)*.9+Math.sin(t*2.4)*.25;FE.g.position.set(FE.x,FE.y,FE.z);FE.g.visible=!pDead;FE.lb.visible=!pDead;FE.lb.position.set(FE.x,FE.y+1.4,FE.z);
  FE.crown.rotation.y+=dt*3;FE.core.rotation.y-=dt*1.5;FE.core.scale.setScalar(1+Math.sin(t*9)*.06);FE.arms.forEach((a,i)=>a.rotation.x=Math.sin(t*3+i*3)*.5);
  if(Math.random()<.6)emit(FE.x+rnd(-.3,.3),FE.y-.6,FE.z+rnd(-.3,.3),rnd(-.3,.3),rnd(.5,1.8),rnd(-.3,.3),rnd(.3,.6),1)}
+
+// ===== big white house =====
+{const g=new W.Group(),y0=WHP.h;g.position.set(WHP.x,y0,WHP.z);g.rotation.y=WHP.ry;
+ const wht=std(0xf4f2ec,.55),wht2=std(0xe6e2d8,.6),roof=std(0x9aa3a8,.5,.3),win=std(0x2a3440,.15,.6,{emissive:L(0x1a2430),emissiveIntensity:.6}),grn=std(0x3f7a2e,.9),gold=std(0xf3c64a,.3,.8);
+ const B=(w,h,d,m,x,y,z)=>wAdd(g,new W.BoxGeometry(w,h,d),m,x,y,z);
+ B(64,14,40,wht2,0,-6.5,0);// plinth into ground
+ B(44,13,18,wht,0,6.5,0);B(18,10,16,wht,-30,5,0);B(18,10,16,wht,30,5,0);// main + wings
+ B(46,.8,20,wht2,0,13.4,0);B(19,.7,17,wht2,-30,10.3,0);B(19,.7,17,wht2,30,10.3,0);// cornice
+ for(let i=0;i<23;i++)B(.5,1.2,.5,wht2,-22+i*2,14.4,9.6);for(let i=0;i<23;i++)B(.5,1.2,.5,wht2,-22+i*2,14.4,-9.6);B(46,.35,.6,wht2,0,15.1,9.6);B(46,.35,.6,wht2,0,15.1,-9.6);
+ B(40,1.6,14,roof,0,14.6,0);
+ for(const fz of[9.05,-9.05])for(let r=0;r<3;r++)for(let i=0;i<11;i++){const x=-20+i*4;if(fz>0&&Math.abs(x)<7)continue;B(1.6,2.4,.3,win,x,2.6+r*3.8,fz);B(2.2,.3,.5,wht2,x,4.1+r*3.8,fz)}
+ for(const sx of[-30,30])for(let r=0;r<2;r++)for(let i=0;i<4;i++)B(1.5,2.2,.3,win,sx-6+i*4,2.6+r*3.8,8.05);
+ // front portico with columns + pediment
+ B(16,1,7,wht2,0,.5,12.5);for(let i=0;i<4;i++)B(16-i*.01,.35,1,wht2,0,.18,16.4+i*.9);
+ const colG=new W.CylinderGeometry(.55,.65,11.5,14);for(let i=0;i<6;i++){const x=-6.5+i*2.6;wAdd(g,colG,wht,x,6.75,15.2);B(1.6,.5,1.6,wht2,x,12.7,15.2);B(1.6,.5,1.6,wht2,x,1.25,15.2)}
+ B(17,1.2,8,wht2,0,13.4,12.6);{const sh=new W.Shape();sh.moveTo(-8.6,0);sh.lineTo(8.6,0);sh.lineTo(0,4);sh.lineTo(-8.6,0);const pd=new W.ExtrudeGeometry(sh,{depth:8,bevelEnabled:false});wAdd(g,pd,wht,0,14,8.6)}
+ B(3,6,.3,std(0x5a3a22,.6),0,4,9.1);
+ // back rounded portico
+ wAdd(g,new W.CylinderGeometry(7,7,12,24,1,false,-Math.PI/2,Math.PI),wht,0,6,-9);for(let i=0;i<7;i++){const a=-Math.PI/2+(i+.5)/7*Math.PI;wAdd(g,colG,wht,Math.sin(a)*9.4,6.75,-9+Math.cos(a)*-9.4)}
+ wAdd(g,new W.CylinderGeometry(10,10,.8,24,1,false,-Math.PI/2,Math.PI),wht2,0,13,-9);
+ // flag
+ wAdd(g,new W.CylinderGeometry(.12,.15,9,8),std(0xdddddd,.3,.8),0,20,0);const fl=wAdd(g,new W.BoxGeometry(3.4,2,.05),std(0x2a6ad0,.7),1.75,23.2,0);wAdd(g,new W.SphereGeometry(.25,10,8),gold,0,24.6,0);
+ // lawn, fountain, fence
+ wAdd(g,new W.BoxGeometry(70,8,32),wht2,0,-3.95,36);wAdd(g,new W.BoxGeometry(70,.3,30),grn,0,.12,36);wAdd(g,new W.BoxGeometry(5,.32,30),std(0xd8d0bc,.9),0,.18,36);
+ wAdd(g,new W.CylinderGeometry(5,5.4,.9,28),wht2,0,.5,36);const wtr=wAdd(g,new W.CylinderGeometry(4.5,4.5,.2,28),std(0x3a8ab8,.05,.2),0,.9,36);wAdd(g,new W.CylinderGeometry(.5,.8,3,10),wht,0,2,36);wAdd(g,new W.CylinderGeometry(1.4,.4,.5,14),wht,0,3.5,36);
+ for(let i=0;i<36;i++){B(.15,2.2,.15,std(0x222222,.4,.7),-35+i*2,1.1,51)}B(70,.15,.15,std(0x222222,.4,.7),0,2.1,51);
+ wBake(g,[fl]);S.add(g);const lb=label('Oq saroy','#ffffff');lb.scale.set(7,1.3,1);lb.position.set(WHP.x,y0+27,WHP.z);
+ const c=Math.cos(WHP.ry),sn=Math.sin(WHP.ry);for(let i=-6;i<=6;i++)for(const lz of[-7,0,7]){const lx=i*4.8;trees.push({x:WHP.x+lx*c+lz*sn,z:WHP.z-lx*sn+lz*c,r:3.4})}
+ for(const lz of[12,15]){for(let i=-3;i<=3;i++){const lx=i*2.6;trees.push({x:WHP.x+lx*c+lz*sn,z:WHP.z-lx*sn+lz*c,r:.8})}}
+ WHP.fl=fl;WHP.fy=Math.max(H(WHP.x,WHP.z),WL)}
 let nmTag=null;
 try{$('nm').value=localStorage.getItem('sv_name')||''}catch(e){}
 function setName(){const n=$('nm').value.trim()||'Ritsar';try{localStorage.setItem('sv_name',n)}catch(e){}
@@ -1969,7 +2003,7 @@ $('nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('ovB').click()});
 function loop(){requestAnimationFrame(loop);const dt=Math.min(clk.getDelta(),.05);t+=dt;let gdt=dt;if(hitStop>0){hitStop-=dt;gdt=dt*.06}
  if(MOB&&innerHeight>innerWidth)return;
  P.scale.setScalar(1+Math.min(.3,(LV-1)*.01));
- if(run&&!mapOpen){step(gdt);chestStep(gdt);worldStep(gdt);feStep(gdt);wpStep()}worldAnim(t,dt);feAnim(t,dt);grassStep();wpAnim(t);
+ if(run&&!mapOpen){step(gdt);chestStep(gdt);worldStep(gdt);feStep(gdt);wpStep()}worldAnim(t,dt);feAnim(t,dt);if(WHP.fl){WHP.fl.rotation.y=Math.sin(t*2.2)*.25;WHP.fl.scale.x=.92+Math.sin(t*5)*.08}grassStep();wpAnim(t);
  if(nmTag){nmTag.position.set(px,py+3*P.scale.y,pz);nmTag.visible=!pDead}
  uT.value=t;npcAnim(t);ring.rotation.y+=dt*.8;ring.rotation.x=Math.sin(t*.7)*.4;
  P.position.set(px,py,pz);P.rotation.y=rot+twist;P.visible=!pDead&&(hurtT<=0||Math.floor(t*14)%2===0);warAnim(t,dt);allyAnim(t,dt);krakenAnim(t);heroAnim();fxStep(dt);kAnim(t,dt);fbAnim(t,dt);

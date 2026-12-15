@@ -1,0 +1,16 @@
+SHAMOL VODIYSI — APK yasash (GitHub bepul o'zi quradi)
+
+1) github.com da bepul akkaunt oching.
+2) "New repository" -> nom bering (masalan: shamol-vodiysi) -> Public -> Create.
+3) "uploading an existing file" havolasini bosing va shu papkadagi HAMMA
+   fayl va papkalarni (.github papkasi ham!) sudrab tashlang -> "Commit changes".
+   (Telefondan .github papkasini yuklash qiyin bo'lsa: "Add file" -> "Create new file",
+    nomiga .github/workflows/build.yml deb yozing va build.yml ichidagini nusxalab qo'ying.)
+4) Yuqoridagi "Actions" bo'limini oching -> "APK yasash" ishlayotganini ko'rasiz (3-6 daqiqa).
+5) Yashil belgi chiqqach, uni bosing -> pastda "Artifacts" -> "Shamol-vodiysi-APK" ni yuklab oling.
+6) Zip ichidagi app-debug.apk ni telefonga o'tkazing va oching.
+   Telefon "noma'lum manbalardan o'rnatish"ga ruxsat so'raydi -> ruxsat bering -> O'rnatish.
+
+Eslatma: o'yin birinchi ochilganda internet kerak (3D dvigatel internetdan yuklanadi).
+O'yinni yangilash uchun app/src/main/assets/index.html faylini yangisi bilan almashtiring —
+GitHub APK ni yana avtomatik yasaydi.

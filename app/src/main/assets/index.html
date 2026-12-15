@@ -25,18 +25,19 @@ html,body{height:100%;overflow:hidden;background:#9cc3e0;font-family:'Baloo 2',s
 #toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);color:#fff;font-weight:800;font-size:20px;text-shadow:0 2px 6px #000c;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
 #joy{position:fixed;left:22px;bottom:26px;width:136px;height:136px;border-radius:50%;background:#ffffff26;border:2px solid #ffffff90}
 #knob{position:absolute;left:43px;top:43px;width:50px;height:50px;border-radius:50%;background:#fffe;box-shadow:0 2px 8px #0005}
-#btns{position:fixed;right:16px;bottom:22px;display:grid;grid-template-areas:"fly sk dash" ". jump atk";gap:12px;align-items:center;justify-items:center}
+#btns{position:fixed;right:16px;bottom:22px;display:grid;grid-template-areas:"fly sk dash" "cmd jump atk";gap:12px;align-items:center;justify-items:center}
 #btns button{position:relative;display:grid;place-items:center;padding:0;border:3px solid #fff;color:#fff;font:800 14px 'Baloo 2',sans-serif;border-radius:50%;width:64px;height:64px;background:#00000066;touch-action:none}#btns svg{pointer-events:none}
 .cdn{position:absolute;inset:0;display:grid;place-items:center;font:800 22px 'Baloo 2',sans-serif;color:#fff;text-shadow:0 2px 4px #000;pointer-events:none}#bSk.cd svg{opacity:.3;filter:grayscale(1)}
 #btns button:active{transform:scale(.92)}
 #bAtk{grid-area:atk;width:92px!important;height:92px!important;background:#b8322a!important;font-size:18px!important}
 #bSk{grid-area:sk;background:radial-gradient(circle at 50% 35%,#ffe38a,#d08f1e)!important;color:#3a2606!important;font-size:12px!important;line-height:1.05;border-color:#fff3c0!important;box-shadow:0 0 14px #ffc04088}#bSk.cd{background:#00000088!important;box-shadow:none}
 #bFly{grid-area:fly}#bFly.on{background:#3a8ad8!important;box-shadow:0 0 14px #8fd0ff}
-#bJmp{grid-area:jump}#bDash{grid-area:dash}
+#bCmd{grid-area:cmd;background:#2a6a3a99!important}#bJmp{grid-area:jump}#bDash{grid-area:dash}
 #ov{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(160deg,#2c4a66e6,#121c2af2);color:#fff;text-align:center;padding:24px}
 #ov h1{font-size:clamp(38px,9vw,56px);line-height:1.05;font-weight:800;color:#f3d27a;text-shadow:0 4px 0 #5a3d0a}
 #ov p{font-size:17px;max-width:440px;margin:14px auto 22px;line-height:1.45}
 #ov button{font:800 22px 'Baloo 2',sans-serif;color:#3a2606;background:#f3c64a;border:0;border-radius:40px;padding:12px 42px;box-shadow:0 5px 0 #a87a10;cursor:pointer}
+#sexSel{display:flex;gap:10px;justify-content:center;margin:0 0 12px}#ov .sexB{font:800 16px 'Baloo 2',sans-serif;padding:8px 16px;background:#ffffff22;color:#fff;box-shadow:none;border:2px solid #ffffff66}#ov .sexB.on{background:#f3c64a;color:#3a2606;border-color:#fff}
 #ov small{display:block;margin-top:18px;opacity:.85;font-size:14px}
 #load{position:fixed;inset:auto 0 12px;text-align:center;color:#fff;font-size:14px}
 </style>
@@ -68,11 +69,11 @@ html,body{height:100%;overflow:hidden;background:#9cc3e0;font-family:'Baloo 2',s
 <div id="bm"><canvas id="bmc"></canvas><div id="bmTop"><span>Xarita</span><button id="bmX" aria-label="Yopish">✕</button></div>
 <div id="bmZ"><button id="bmP" aria-label="Yaqinlashtirish">+</button><button id="bmM" aria-label="Uzoqlashtirish">−</button><button id="bmC" aria-label="O'zimga qaytish">◎</button></div>
 <div id="bmLeg">◆ ko'k — ochilgan teleport · ◆ kulrang — yopiq · ▲ siz</div>
-<div id="bmTip"><b id="bmTN"></b><span id="bmTS"></span><button id="bmGo">Teleport</button></div></div>
+<div id="bmTip"><b id="bmTN"></b><span id="bmTS"></span><button id="bmGo">Teleport</button> <button id="bmCmd" style="background:#2a8a4a!important">⚑ Yordamchilarni yuborish</button></div></div>
 <div id="toast"></div>
 <div id="joy"><div id="knob"></div></div>
-<div id="btns"><button id="bSk" aria-label="Oltin qilich"><svg viewBox="0 0 48 48" width="70%" height="70%" aria-hidden="true"><circle cx="24" cy="22" r="17" fill="#fff3c0" opacity=".35"/><path d="M24 3l5 7-2 22h-6l-2-22z" fill="#fff8e0" stroke="#7a4a00" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 32h22" stroke="#7a4a00" stroke-width="4.5" stroke-linecap="round"/><path d="M24 34v8" stroke="#5a2a14" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="44" r="2.6" fill="#7a4a00"/></svg><span class="cdn"></span></button><button id="bFly" aria-label="Uchish"><svg viewBox="0 0 48 48" width="66%" height="66%" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 30c-6-10-14-14-20-14 4 4 5 8 6 12 3-2 6-2 8 0 1-3 3-4 6 2z"/><path d="M24 30c6-10 14-14 20-14-4 4-5 8-6 12-3-2-6-2-8 0-1-3-3-4-6 2z"/><path d="M24 30v10" opacity=".7"/></svg></button><button id="bDash" aria-label="Tezlik"><svg viewBox="0 0 48 48" width="62%" height="62%" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14l12 10-12 10"/><path d="M30 14l12 10-12 10" opacity=".7"/><path d="M6 18h8M4 24h10M6 30h8" opacity=".8"/></svg></button><button id="bJmp" aria-label="Sakrash"><svg viewBox="0 0 48 48" width="62%" height="62%" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 38V12M14 22l10-10 10 10"/><path d="M14 42h20" opacity=".6"/></svg></button><button id="bAtk" aria-label="Zarba"><svg viewBox="0 0 48 48" width="62%" height="62%" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 36 34 14l4-6-6 4-22 22"/><path d="M9 33l6 6M7 41l4-4"/><path d="M40 22c2 8-2 16-10 19" stroke="#ffd860" opacity=".9"/></svg></button></div>
-<div id="ov"><div><h1 id="ovT">Wind Island</h1><p id="ovP">Mahluqlarni yenging, sandiqlarni oching va darajangizni oshiring!</p><input id="nm" maxlength="14" placeholder="Ismingizni yozing" autocomplete="off" enterkeyhint="go"><br><button id="ovB">Start</button></div></div>
+<div id="btns"><button id="bSk" aria-label="Oltin qilich"><svg viewBox="0 0 48 48" width="70%" height="70%" aria-hidden="true"><circle cx="24" cy="22" r="17" fill="#fff3c0" opacity=".35"/><path d="M24 3l5 7-2 22h-6l-2-22z" fill="#fff8e0" stroke="#7a4a00" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 32h22" stroke="#7a4a00" stroke-width="4.5" stroke-linecap="round"/><path d="M24 34v8" stroke="#5a2a14" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="44" r="2.6" fill="#7a4a00"/></svg><span class="cdn"></span></button><button id="bCmd" aria-label="Yordamchilarni yuborish"><svg viewBox="0 0 48 48" width="62%" height="62%" aria-hidden="true"><path d="M14 6v36" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M16 8h20l-5 7 5 7H16z" fill="#7dff9a" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="14" cy="42" r="3" fill="#fff"/></svg></button><button id="bFly" aria-label="Uchish"><svg viewBox="0 0 48 48" width="66%" height="66%" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 30c-6-10-14-14-20-14 4 4 5 8 6 12 3-2 6-2 8 0 1-3 3-4 6 2z"/><path d="M24 30c6-10 14-14 20-14-4 4-5 8-6 12-3-2-6-2-8 0-1-3-3-4-6 2z"/><path d="M24 30v10" opacity=".7"/></svg></button><button id="bDash" aria-label="Tezlik"><svg viewBox="0 0 48 48" width="62%" height="62%" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14l12 10-12 10"/><path d="M30 14l12 10-12 10" opacity=".7"/><path d="M6 18h8M4 24h10M6 30h8" opacity=".8"/></svg></button><button id="bJmp" aria-label="Sakrash"><svg viewBox="0 0 48 48" width="62%" height="62%" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 38V12M14 22l10-10 10 10"/><path d="M14 42h20" opacity=".6"/></svg></button><button id="bAtk" aria-label="Zarba"><svg viewBox="0 0 48 48" width="62%" height="62%" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 36 34 14l4-6-6 4-22 22"/><path d="M9 33l6 6M7 41l4-4"/><path d="M40 22c2 8-2 16-10 19" stroke="#ffd860" opacity=".9"/></svg></button></div>
+<div id="ov"><div><h1 id="ovT">Wind Island</h1><p id="ovP">Mahluqlarni yenging, sandiqlarni oching va darajangizni oshiring!</p><div id="sexSel"><button class="sexB on" data-s="m" type="button">♂ Erkak ritsar</button><button class="sexB" data-s="f" type="button">♀ Ayol ritsar</button></div><input id="nm" maxlength="14" placeholder="Ismingizni yozing" autocomplete="off" enterkeyhint="go"><br><button id="ovB">Start</button></div></div>
 <style>
 #talk{display:none;position:fixed;left:50%;bottom:190px;transform:translateX(-50%);width:min(440px,calc(100% - 32px));background:#141a24e6;color:#fff;border:2px solid #e6b34a;border-radius:14px;padding:10px 16px;pointer-events:none}
 #talk b{color:#f3d27a;display:block;font-size:16px}#talk span{font-size:16px;line-height:1.4}
@@ -321,7 +322,7 @@ const torsoG=mergeG([lat([[0,-.52],[.62,-.5],[.7,-.36],[.64,-.14],[.6,0],[.7,.18
 const P=new W.Group();S.add(P);
 const steelM=std(0xd2d8e0,.28,.92),darkSteel=std(0x5b636f,.4,.85),goldM=std(0xe6b34a,.25,1),clothM=std(0x7a1420,.85),visorM=new W.MeshBasicMaterial({color:0x07070a});
 const part=(geo,m,x,y,z,par=P)=>mk(geo,m,x,y,z,par);
-scl(part(torsoG,steelM,0,1.33,0),.4,.62,.3);
+const torsoP=scl(part(torsoG,steelM,0,1.33,0),.4,.62,.3);
 part(new W.BoxGeometry(.14,.5,.06),goldM,0,1.35,.31);
 part(new W.BoxGeometry(.4,.06,.06),goldM,0,1.45,.3);
 part(new W.TorusGeometry(.32,.045,8,20),goldM,0,1.63,0).rotation.x=Math.PI/2;
@@ -329,8 +330,8 @@ part(new W.CylinderGeometry(.36,.36,.1,16),goldM,0,1.04,0);
 part(new W.ConeGeometry(.54,.62,16,1,true),clothM,0,.78,0);
 part(new W.CylinderGeometry(.55,.55,.06,16,1,true),goldM,0,.49,0);
 part(new W.SphereGeometry(.38,20,16),steelM,0,1.98,0);
-part(new W.BoxGeometry(.5,.08,.1),visorM,0,1.96,.33);
-part(new W.BoxGeometry(.06,.34,.06),goldM,0,1.96,.37);
+const visorP=part(new W.BoxGeometry(.5,.08,.1),visorM,0,1.96,.33);
+const noseP=part(new W.BoxGeometry(.06,.34,.06),goldM,0,1.96,.37);
 part(new W.TorusGeometry(.385,.035,8,24),goldM,0,1.98,0).rotation.x=Math.PI/2;
 part(new W.TorusGeometry(.2,.035,8,16,Math.PI),goldM,0,2.2,0).rotation.y=Math.PI/2;
 part(new W.ConeGeometry(.12,.75,10),clothM,0,2.45,-.18).rotation.x=-.9;
@@ -352,6 +353,19 @@ part(new W.SphereGeometry(.06,10,8),goldM,0,-.78,-.08,armR);
 const blade=part(new W.BoxGeometry(.11,.05,1.45),std(0xeef3f8,.12,1,{emissive:L(0x332200)}),0,-.78,.85,armR);
 const tipM=new W.Object3D(),baseM=new W.Object3D();tipM.position.z=.72;baseM.position.z=-.2;blade.add(tipM,baseM);
 const heroL={legL,legR,armL,armR};
+const FEM=new W.Group();P.add(FEM);FEM.visible=false;
+{const hair=std(0x8a3a18,.45,.05),sk=std(0xf3d2b8,.65),ey=std(0x2a5a9a,.2),lip=std(0xc4545a,.4),wh=new W.MeshBasicMaterial({color:0xffffff});
+ const F=(geo,m,x,y,z,sx,sy,sz)=>scl(mk(geo,m,x,y,z,FEM),sx,sy,sz);
+ F(sph,sk,0,1.93,.17,.25,.27,.25);
+ for(const sx of[-1,1]){F(sph,ey,sx*.085,1.97,.4,.035,.045,.02);F(sph,wh,sx*.08+.012,1.985,.415,.01,.01,.01);F(sph,hair,sx*.09,2.04,.39,.05,.012,.015);F(sph,std(0xf0a0a0,.6),sx*.13,1.89,.37,.04,.022,.02)}
+ F(sph,lip,0,1.83,.4,.04,.014,.016);
+ F(sph,hair,0,2.12,.3,.26,.07,.08);
+ for(const sx of[-1,1])F(sph,hair,sx*.3,1.72,.2,.07,.28,.07);
+ for(let k=0;k<7;k++)F(sph,hair,0,2.05-k*.13,-.4-k*.015,.12-k*.008,.11,.1-k*.006);
+ F(new W.ConeGeometry(.08,.25,8),hair,0,1.07,-.5,1,1,1).rotation.x=Math.PI;
+ F(new W.TorusGeometry(.05,.02,6,12),goldM,0,2.07,-.4,1,1,1)}
+function setSex(f){FEM.visible=!!f;visorP.visible=noseP.visible=!f;torsoP.scale.set(f?.35:.4,.62,f?.27:.3);try{localStorage.setItem('wi_sex',f?'f':'m')}catch(e){}
+ document.querySelectorAll('.sexB').forEach(b=>b.classList.toggle('on',(b.dataset.s==='f')===!!f))}
 const glow=new W.Mesh(new W.TorusGeometry(1.9,.08,6,28,Math.PI),new W.MeshBasicMaterial({color:0xdff8ff,transparent:true,opacity:0,blending:W.AdditiveBlending,depthWrite:false}));
 glow.rotation.x=-Math.PI/2;glow.position.y=1.2;P.add(glow);
 // ===== armor tiers: new look every 5 levels =====
@@ -733,7 +747,7 @@ function drawMap(){const x=mapC,w=232,k=w/(2*WR+20);x.clearRect(0,0,w,w);x.save(
  for(const b of builds){const[a,c]=M(b.x,b.z);x.fillStyle=b.dead?'#555':b.team?'#e0402e':'#4a90ff';const s=b.type==='keep'?16:9;x.fillRect(a-s/2,c-s/2,s,s)}
  for(const c of chests)if(!c.open){const[a,b]=M(c.x,c.z);x.fillStyle='#ffb020';x.fillRect(a-4,b-3,8,6)}
  for(const c of crystals)if(c.on){const[a,b]=M(c.x,c.z);x.fillStyle='#8ff3ff';x.fillRect(a-2.5,b-2.5,5,5)}
- wMini(x,M);
+ wMini(x,M);if(RALLY&&rallyF.visible){const[a,b]=M(RALLY.x,RALLY.z);x.fillStyle='#7dff9a';x.fillRect(a-1,b-7,2,8);x.fillRect(a,b-7,5,4)}
  for(const u of units){const[a,b]=M(u.x,u.z);x.fillStyle=u.team?'#ff6a5a':'#8ab8ff';x.beginPath();x.arc(a,b,3,0,7);x.fill()}
  {const[a,b]=M(FBP.x,FBP.z);x.fillStyle=FB.dead?'#555':'#ff2a2a';x.beginPath();x.arc(a,b,Math.max(6,FBP.r*k),0,7);x.fill();x.fillStyle='#fff';x.font="800 12px 'Baloo 2',sans-serif";x.textAlign='center';x.textBaseline='middle';x.fillText('☠',a,b)}
  for(const K of krakens)if(!K.dead){const[a,b]=M(K.x,K.z);x.fillStyle='#b040ff';x.beginPath();x.arc(a,b,7,0,7);x.fill()}
@@ -871,7 +885,7 @@ const allies=[];
 function addAlly(n,fn,o){const m=fn();S.add(m.g);const a=Object.assign({n,ally:1,x:o.x,z:o.z,rot:Math.PI/2,ph:0,cd:0,at:0,tg:null,rt:0,yo:0,mv:0},o,m);m.g.position.set(a.x,GY(a.x,a.z),a.z);a.lb=label(n,n==='SODIK'?'#ffd84a':n==='Elf'?'#9dffb0':'#ffffff');allies.push(a);return a}
 const HOMEX=KP.x+(KP.x<0?6:-6),HOMEZ=KP.z;
 addAlly('Dengiz qo\'riqchisi',seaGuard,{x:HOMEX,z:HOMEZ,lh:3,fw:.5,sd:2.6,spd:10,dmg:90,rng:2.8,cdr:1.1,home:1});
-function allyTarget(a){let best=null,bd=1e9;const cx=a.home&&Math.hypot(px-HOMEX,pz-HOMEZ)>35?a.x:px,cz=a.home&&Math.hypot(px-HOMEX,pz-HOMEZ)>35?a.z:pz;
+function allyTarget(a){let best=null,bd=1e9;const rl=a.ally&&!a.home&&RALLY;const cx=rl?RALLY.x:a.home&&Math.hypot(px-HOMEX,pz-HOMEZ)>35?a.x:px,cz=rl?RALLY.z:a.home&&Math.hypot(px-HOMEX,pz-HOMEZ)>35?a.z:pz;
  const consider=(o,x,z,lim)=>{const dp=Math.hypot(x-cx,z-cz),d=Math.hypot(x-a.x,z-a.z);if(dp<lim&&d<bd){bd=d;best=o}};
  for(const e of ents)if(!e.dead&&e.sp.host)consider(e,e.x,e.z,18);
  for(const u of units)if(!u.dead&&u.team===1)consider(u,u.x,u.z,16);
@@ -881,7 +895,7 @@ function allyTarget(a){let best=null,bd=1e9;const cx=a.home&&Math.hypot(px-HOMEX
  if(typeof RIV!=='undefined'&&RIV&&!RIV.dead)consider(RIV,RIV.x,RIV.z,30);
  if(a.bld)for(const b of builds)if(!b.dead&&b.team===1)consider(b,b.x,b.z,12);
  return best}
-function allyStep(dt){const fx=Math.sin(rot),fz=Math.cos(rot);
+function allyStep(dt){const fx=Math.sin(rot),fz=Math.cos(rot);if(!RALLY&&allies.some(a=>!a.home))setRally(px,pz,true);
  for(const a of allies){a.cd-=dt;a.at-=dt;a.rt-=dt;
   if(a.rt<=0||(a.tg&&a.tg.dead)){a.rt=.4;a.tg=allyTarget(a)}
   let vx=0,vz=0;const tg=a.tg;
@@ -889,9 +903,9 @@ function allyStep(dt){const fx=Math.sin(rot),fz=Math.cos(rot);
    if(d>reach){vx=(tg.x-a.x)/d*a.spd;vz=(tg.z-a.z)/d*a.spd}
    else{a.rot=Math.atan2(tg.x-a.x,tg.z-a.z);if(a.cd<=0){a.cd=a.cdr;a.at=.35;if(a.comp)a.dmg=compDmg(a);
     if(a.ranged)shoot(a.x,GY(a.x,a.z)+1.5+a.yo,a.z,tg,a.dmg,0,a,a.arrow?'arrow':a.bolt?'bolt':'dagger');else{hitAny(tg,a.dmg,a);if(a.fxc){const ty=GY(tg.x,tg.z)+1.3;fx(tg.x,ty,tg.z,a.fxc,3.2,.3);burst(tg.x,ty,tg.z,14,8,a.el||4)}}}}}
-  else{let tx,tz;if(a.home){tx=HOMEX;tz=HOMEZ}else{tx=px+fx*a.fw+fz*a.sd;tz=pz+fz*a.fw-fx*a.sd}
+  else{let tx,tz;if(a.home){tx=HOMEX;tz=HOMEZ}else if(RALLY){tx=RALLY.x+(a.sd||0)*1.1;tz=RALLY.z+(a.fw||0)*1.1}else{tx=px+fx*a.fw+fz*a.sd;tz=pz+fz*a.fw-fx*a.sd}
    const dx=tx-a.x,dz=tz-a.z,d=Math.hypot(dx,dz);if(d>.8){const s=Math.min(a.spd,d*2.2);vx=dx/d*s;vz=dz/d*s}else a.rot+=Math.atan2(Math.sin(rot-a.rot),Math.cos(rot-a.rot))*Math.min(1,dt*5)}
-  if(!a.home&&Math.hypot(px-a.x,pz-a.z)>40){a.x=px-fx*2+fz*a.sd;a.z=pz-fz*2-fx*a.sd}
+  if(!a.home&&!RALLY&&Math.hypot(px-a.x,pz-a.z)>40){a.x=px-fx*2+fz*a.sd;a.z=pz-fz*2-fx*a.sd}
   for(const w of walls){const hx=w.w/2+.4,hz=w.d/2+.4,ox=a.x-w.x,oz=a.z-w.z;if(Math.abs(ox)<hx&&Math.abs(oz)<hz){const ex=hx-Math.abs(ox),ez=hz-Math.abs(oz);if(ex<ez)a.x+=Math.sign(ox)*ex;else a.z+=Math.sign(oz)*ez}}
   a.x+=vx*dt;a.z+=vz*dt;kPush(a,true);a.mv=Math.hypot(vx,vz);
   if(a.mv>.5){const tr=Math.atan2(vx,vz);a.rot+=Math.atan2(Math.sin(tr-a.rot),Math.cos(tr-a.rot))*Math.min(1,dt*9)}
@@ -1249,7 +1263,7 @@ function teleport(w){fx(px,py+1.3,pz,0x9fe8ff,5,.6);const a=Math.random()*6.283;
  C.position.set(px-9,py+5,pz);fx(px,py+1.3,pz,0x9fe8ff,7,.8);for(let i=0;i<14;i++){const b=i/14*6.283;fx(px+Math.cos(b)*1.6,py+.3,pz+Math.sin(b)*1.6,0xcff4ff,1.4,.7)}
  for(const al of allies)if(!al.home){al.x=px+rnd(-3,3);al.z=pz+rnd(-3,3)}closeMap();toast(`Teleport: ${w.n}`);try{save()}catch(e){}}
 // --- big zoomable map
-let mapOpen=false,baseImg=null,mcx=0,mcz=0,msc=1,selWp=null;const bmc=$('bmc'),bxx=bmc.getContext('2d'),MEXT=WR+40;
+var MPT=null;let mapOpen=false,baseImg=null,mcx=0,mcz=0,msc=1,selWp=null;const bmc=$('bmc'),bxx=bmc.getContext('2d'),MEXT=WR+40;
 function buildBase(){const N=MOB?240:340,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),im=x.createImageData(N,N),col=new W.Color();
  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const wx=-MEXT+(i+.5)/N*2*MEXT,wz=-MEXT+(j+.5)/N*2*MEXT,h=H(wx,wz),o=(j*N+i)*4,kk=KD.find(k=>Math.hypot(wx-k.x,wz-k.z)<KR),ar=Math.hypot(wx-FBP.x,wz-FBP.z)<FBP.r;
   if(Math.hypot(wx,wz)>WR+8)col.setRGB(.42,.45,.5);else if(ar)col.set(0x3a1418);else if(kk)col.set({human:0xb8b0a0,elf:0x7aa868,beast:0x9a7a58,demon:0x4a3434}[kk.style]);else if(h<WL)col.setRGB(.14,.36,.55).lerp(new W.Color(.08,.2,.36),Math.min(1,(WL-h)/5));
@@ -1271,7 +1285,7 @@ function drawBig(){if(!mapOpen)return;const x=bxx,W2=innerWidth,H2=innerHeight;x
  for(const c of crystals)if(c.on){const[a,b]=w2s(c.x,c.z);x.fillStyle='#8ff3ff';x.beginPath();x.arc(a,b,3.5,0,7);x.fill()}
  for(const c of chests)if(!c.open){const[a,b]=w2s(c.x,c.z);x.fillStyle='#ffb020';x.fillRect(a-5,b-4,10,8);x.strokeStyle='#5a3a10';x.lineWidth=1.5;x.strokeRect(a-5,b-4,10,8)}
  for(const K of krakens)if(!K.dead){const[a,b]=w2s(K.x,K.z);x.fillStyle='#b040ff';x.beginPath();x.arc(a,b,6,0,7);x.fill()}
- wBig(x);
+ wBig(x);if(RALLY&&rallyF.visible){const[a,b]=w2s(RALLY.x,RALLY.z);x.font="800 20px 'Baloo 2',sans-serif";x.lineWidth=3;x.strokeStyle='#000c';x.strokeText('⚑',a,b);x.fillStyle='#7dff9a';x.fillText('⚑',a,b)}
  for(const w of WPS){const[a,b]=w2s(w.x,w.z),r=w===selWp?12:9;x.save();x.translate(a,b);x.rotate(Math.PI/4);x.fillStyle=w.on?'#4fc0ff':'#7a828c';x.strokeStyle='#fff';x.lineWidth=2;x.fillRect(-r/1.4,-r/1.4,r*1.42,r*1.42);x.strokeRect(-r/1.4,-r/1.4,r*1.42,r*1.42);x.restore();
   if(msc>1.3){x.font="700 12px 'Baloo 2',sans-serif";x.lineWidth=3;x.strokeStyle='#000c';x.strokeText(w.n,a,b+18);x.fillStyle='#e8f4ff';x.fillText(w.n,a,b+18)}}
  const[pa,pb]=w2s(px,pz);x.save();x.translate(pa,pb);x.rotate(-rot+Math.PI);x.fillStyle='#fff';x.strokeStyle='#000';x.lineWidth=2;x.beginPath();x.moveTo(0,-12);x.lineTo(8,8);x.lineTo(-8,8);x.closePath();x.fill();x.stroke();x.restore()}
@@ -1282,13 +1296,13 @@ function drawBig(){if(!mapOpen)return;const x=bxx,W2=innerWidth,H2=innerHeight;x
   if(bp.size===2&&pin){const n=pd(),a=[...bp.values()];zoomAt(n/pin,(a[0].x+a[1].x)/2,(a[0].y+a[1].y)/2);pin=n;moved=99;return}
   if(bp.size===1){mcx-=(e.clientX-o.x)/msc;mcz-=(e.clientY-o.y)/msc;if(Math.hypot(e.clientX-sx0,e.clientY-sy0)>8)moved=99;drawBig()}});
  const up=e=>{if(bp.size===1&&moved<8){let best=null,bd=26;for(const w of WPS){const[a,b]=w2s(w.x,w.z),d=Math.hypot(a-e.clientX,b-e.clientY);if(d<bd){bd=d;best=w}}
-   selWp=best;const tip=$('bmTip');if(best){tip.style.display='block';$('bmTN').textContent=best.n;$('bmTS').textContent=best.on?best.d:"Yopiq — avval borib, teleportga yaqinlashing";$('bmGo').style.display=best.on?'inline-block':'none'}else tip.style.display='none';drawBig()}
+   selWp=best;MPT={x:mcx+(e.clientX-innerWidth/2)/msc,z:mcz+(e.clientY-innerHeight/2)/msc};if(best)MPT={x:best.x,z:best.z};const tip=$('bmTip');tip.style.display='block';if(best){$('bmTN').textContent=best.n;$('bmTS').textContent=best.on?best.d:"Yopiq — avval borib, teleportga yaqinlashing";$('bmGo').style.display=best.on?'inline-block':'none'}else{$('bmTN').textContent='Tanlangan joy';$('bmTS').textContent='Yordamchilaringizni shu yerga yuborishingiz mumkin';$('bmGo').style.display='none'}drawBig()}
   bp.delete(e.pointerId);if(bp.size<2)pin=0};
  bmc.addEventListener('pointerup',up);bmc.addEventListener('pointercancel',e=>{bp.delete(e.pointerId);pin=0});
  bmc.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX,e.clientY)},{passive:false});
  $('bmP').addEventListener('click',()=>zoomAt(1.4,innerWidth/2,innerHeight/2));$('bmM').addEventListener('click',()=>zoomAt(1/1.4,innerWidth/2,innerHeight/2));
  $('bmC').addEventListener('click',()=>{mcx=px;mcz=pz;drawBig()});$('bmX').addEventListener('click',closeMap);
- $('bmGo').addEventListener('click',()=>{if(selWp&&selWp.on)teleport(selWp)});
+ $('bmGo').addEventListener('click',()=>{if(selWp&&selWp.on)teleport(selWp)});$('bmCmd').addEventListener('click',()=>{if(MPT){setRally(MPT.x,MPT.z);drawBig()}});
  $('map').addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();openMap()});
  addEventListener('resize',()=>{if(mapOpen){mSize();drawBig()}})}
 
@@ -1554,9 +1568,9 @@ function attack(){if(!run||pDead)return;if(atkT>.08){atkQ=true;return}
  if(!FB.dead&&Math.hypot(FB.x-px,FB.z-pz)<FB.r+3.2+RB){HF(px+fx*2.5,pz+fz*2.5);fbHit(D,null)}
  for(const h of heroes){if(h.dead||h.team!==1)continue;const dx=h.x-px,dz=h.z-pz,d=Math.hypot(dx,dz)||.01;if(d<2.9+RB&&(d<1.1||(dx*fx+dz*fz)/d>.2)){h.kx=dx/d*6;h.kz=dz/d*6;HF(h.x,h.z);heroHurt(h,D,null)}}
  if(hits){hitStop=combo===3?.11:.06;shake=combo===3?.35:.15}}
-addEventListener('keydown',e=>{if(e.target.id==='nm')return;keys[e.code]=true;if(e.code==='Space'){e.preventDefault();jump()}if(e.code==='KeyJ'||e.code==='KeyK')attack();if(e.code==='KeyQ'||e.code==='KeyL')skill();if(e.code==='KeyF'){toggleFly();$('bFly').classList.toggle('on',flying)}if(e.code==='KeyM'){mapOpen?closeMap():openMap()}if(e.code.startsWith('Shift'))dash()});
+addEventListener('keydown',e=>{if(e.target.id==='nm')return;keys[e.code]=true;if(e.code==='Space'){e.preventDefault();jump()}if(e.code==='KeyJ'||e.code==='KeyK')attack();if(e.code==='KeyQ'||e.code==='KeyL')skill();if(e.code==='KeyF'){toggleFly();$('bFly').classList.toggle('on',flying)}if(e.code==='KeyG')cmdAhead();if(e.code==='KeyM'){mapOpen?closeMap():openMap()}if(e.code.startsWith('Shift'))dash()});
 addEventListener('keyup',e=>keys[e.code]=false);
-for(const[id,f]of[['bFly',()=>{toggleFly();$('bFly').classList.toggle('on',flying)}],['bSk',()=>skill()],['bAtk',attack],['bJmp',jump],['bDash',dash]])$(id).addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();f()});
+for(const[id,f]of[['bCmd',()=>cmdAhead()],['bFly',()=>{toggleFly();$('bFly').classList.toggle('on',flying)}],['bSk',()=>skill()],['bAtk',attack],['bJmp',jump],['bDash',dash]])$(id).addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();f()});
 const joy=$('joy'),knob=$('knob');let jid=null;
 function joyMove(e){const r=joy.getBoundingClientRect();let dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;const l=Math.hypot(dx,dy),m=46;
  if(l>m){dx*=m/l;dy*=m/l}knob.style.transform=`translate(${dx}px,${dy}px)`;jx=dx/m;jy=dy/m}
@@ -1984,15 +1998,28 @@ function endCam(t,dt){ENDING.t+=dt;const R0=PR.RP,a=.9+Math.sin(ENDING.t*.12)*.5
 $('endB').addEventListener('click',()=>{if(!ENDING)return;const e=ENDING;$('endTx').style.opacity=0;setTimeout(()=>$('endTx').style.display='none',600);
  px=e.px;py=e.py;pz=e.pz;rot=e.rot;PR.room.visible=false;ENDING=null;toast('Sarguzasht davom etadi!')});
 if(PRSAVE)prFree(true);
+
+// ===== helper commands (rally point) =====
+var RALLY=null;
+const rallyF=new W.Group();{const pole=new W.Mesh(new W.CylinderGeometry(.06,.06,3,6),std(0xe8e8e8,.4,.6));pole.position.y=1.5;rallyF.add(pole);
+ const cl=new W.Mesh(new W.PlaneGeometry(1.2,.75),new W.MeshStandardMaterial({color:L(0x4adf70),emissive:L(0x1a8a3a),emissiveIntensity:.8,side:W.DoubleSide}));cl.position.set(.62,2.6,0);rallyF.add(cl);rallyF.userData.cl=cl;
+ const rg=new W.Mesh(new W.RingGeometry(1.4,1.6,32),new W.MeshBasicMaterial({color:0x7dff9a,transparent:true,opacity:.6,side:W.DoubleSide,depthWrite:false}));rg.rotation.x=-Math.PI/2;rg.position.y=.08;rallyF.add(rg);rallyF.userData.rg=rg}
+rallyF.visible=false;S.add(rallyF);
+function setRally(x,z,silent){if(H(x,z)<WL+.5){for(let k=1;k<=10;k++){const f=1-k/10,X=px+(x-px)*f,Z=pz+(z-pz)*f;if(H(X,Z)>=WL+.5){x=X;z=Z;break}}}
+ RALLY={x,z};rallyF.position.set(x,GY(x,z),z);rallyF.visible=!silent;for(const a of allies)if(!a.home)a.rt=0;
+ if(!silent){const n=allies.filter(a=>!a.home).length;toast(n?`Yordamchilar (${n}) shu yerga yuborildi`:'Hozircha yordamchilar yo\'q');for(let k=0;k<16;k++)emit(x,GY(x,z)+.5,z,rnd(-2,2),rnd(1,4),rnd(-2,2),rnd(.4,.8),4,1)}}
+function cmdAhead(){if(!run||pDead)return;const fx=Math.sin(rot),fz=Math.cos(rot);setRally(px+fx*14,pz+fz*14)}
+function rallyAnim(t){if(!rallyF.visible)return;rallyF.userData.cl.rotation.y=Math.sin(t*3)*.25;rallyF.userData.rg.scale.setScalar(1+Math.sin(t*3)*.08)}
 let nmTag=null;
 try{$('nm').value=localStorage.getItem('sv_name')||''}catch(e){}
 function setName(){const n=$('nm').value.trim()||'Ritsar';try{localStorage.setItem('sv_name',n)}catch(e){}
  if(nmTag){S.remove(nmTag);nmTag.material.map.dispose();nmTag.material.dispose()}nmTag=label(n,'#ffffff');$('nm').blur()}
 $('nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('ovB').click()});
+document.querySelectorAll('.sexB').forEach(b=>b.addEventListener('click',()=>setSex(b.dataset.s==='f')));try{setSex(localStorage.getItem('wi_sex')==='f')}catch(e){}
 function loop(){requestAnimationFrame(loop);const dt=Math.min(clk.getDelta(),.05);t+=dt;let gdt=dt;if(hitStop>0){hitStop-=dt;gdt=dt*.06}
  if(MOB&&innerHeight>innerWidth)return;
  P.scale.setScalar(1+Math.min(.3,(LV-1)*.01));
- if(run&&!mapOpen&&!ENDING){step(gdt);chestStep(gdt);worldStep(gdt);wpStep();prStep(gdt)}prAnim(t);worldAnim(t,dt);grassStep();wpAnim(t);
+ if(run&&!mapOpen&&!ENDING){step(gdt);chestStep(gdt);worldStep(gdt);wpStep();prStep(gdt)}prAnim(t);rallyAnim(t);worldAnim(t,dt);grassStep();wpAnim(t);
  if(nmTag){nmTag.position.set(px,py+3*P.scale.y,pz);nmTag.visible=!pDead}
  uT.value=t;npcAnim(t);ring.rotation.y+=dt*.8;ring.rotation.x=Math.sin(t*.7)*.4;
  P.position.set(px,py,pz);P.rotation.y=rot+twist;P.visible=!pDead&&(hurtT<=0||Math.floor(t*14)%2===0);warAnim(t,dt);allyAnim(t,dt);krakenAnim(t);heroAnim();fxStep(dt);kAnim(t,dt);fbAnim(t,dt);

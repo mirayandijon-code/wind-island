@@ -110,7 +110,9 @@ R.outputEncoding=W.sRGBEncoding;R.toneMapping=W.ACESFilmicToneMapping;R.toneMapp
 R.shadowMap.enabled=true;R.shadowMap.type=W.PCFSoftShadowMap;
 $('game').appendChild(R.domElement);
 const L=h=>new W.Color(h).convertSRGBToLinear();
-const std=(c,r=.8,m=0,o={})=>new W.MeshStandardMaterial(Object.assign({color:L(c),roughness:r,metalness:m},o));
+var FAB=null;
+const std=(c,r=.8,m=0,o={})=>{if(FAB&&r>=.7&&m<.3&&!o.map&&!o.bumpMap&&!o.flatShading)o=Object.assign({bumpMap:FAB,bumpScale:.55},o);return new W.MeshStandardMaterial(Object.assign({color:L(c),roughness:r,metalness:m},o))};
+const skinM=c=>new W.MeshPhysicalMaterial({color:L(c),roughness:.5,metalness:0,clearcoat:.1,clearcoatRoughness:.55,sheen:L(0x4a1a0c)});
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const dm=new W.Object3D(),tc=new W.Color();
 
@@ -139,7 +141,7 @@ function noiseTex(base,vari,spots){const n=512,c=document.createElement('canvas'
  for(let i=0;i<spots;i++){x.fillStyle=Math.random()<.5?'rgba(0,0,0,.07)':'rgba(255,255,255,.06)';x.beginPath();x.arc(rnd(0,n),rnd(0,n),rnd(4,26),0,7);x.fill()}
  const t=new W.CanvasTexture(c);t.wrapS=t.wrapT=W.RepeatWrapping;t.encoding=W.sRGBEncoding;t.anisotropy=R.capabilities.getMaxAnisotropy();return t}
 const groundTex=noiseTex(212,40,400);groundTex.repeat.set(300,300);
-const stoneTex=noiseTex(170,85,60);stoneTex.repeat.set(1,2);
+const stoneTex=noiseTex(170,85,60);FAB=noiseTex(185,70,0);FAB.repeat.set(5,5);stoneTex.repeat.set(1,2);
 const gc=document.createElement('canvas');gc.width=gc.height=64;{const x=gc.getContext('2d'),gr=x.createRadialGradient(32,32,0,32,32,32);
  gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.3,'rgba(200,245,255,.6)');gr.addColorStop(1,'rgba(120,230,255,0)');x.fillStyle=gr;x.fillRect(0,0,64,64)}
 const glowT=new W.CanvasTexture(gc);
@@ -261,26 +263,51 @@ function mk(geo,m,x,y,z,par){const q=new W.Mesh(geo,m);q.position.set(x,y,z);q.c
 const scl=(m,x,y,z)=>(m.scale.set(x,y,z),m);
 const ns=m=>(m.castShadow=false,m);
 const eyeW=std(0xf4f2ee,.3),eyeD=std(0x2a1e16,.2),browM=std(0x2a1c14,.8),lipM=std(0xa85a50,.5);
-function limb2(par,x,y,len,th,mU,mL,end,endM){const gp=new W.Group();gp.position.set(x,y,0);par.add(gp);const h=len/2;mL=mL||mU;
- ns(mk(sph,mU,0,0,0,gp)).scale.setScalar(th*1.08);scl(mk(cyl,mU,0,-h/2,0,gp),th,h,th);
+function limb2(par,x,y,len,th,mU,mL,end,endM){const gp=new W.Group();gp.position.set(x,y,0);par.add(gp);const h=len/2,arm=end==='hand';mL=mL||mU;
+ ns(mk(sph,mU,0,0,0,gp)).scale.setScalar(th*1.02);scl(mk(arm?G_UA:G_TH,mU,0,0,0,gp),th,h,th*.92);
  const low=new W.Group();low.position.y=-h;gp.add(low);
- ns(mk(sph,mL,0,0,0,low)).scale.setScalar(th*.95);scl(mk(cyl,mL,0,-h/2,0,low),th*.82,h,th*.82);
+ ns(mk(sph,mL,0,0,0,low)).scale.setScalar(th*.86);scl(mk(arm?G_FA:G_CA,mL,0,0,0,low),th*.9,h,th*.88);
  const em=endM||mL;
- if(end==='hand'){ns(scl(mk(sph,em,0,-h-th*.55,0,low),th*.95,th*1.2,th*.8));ns(scl(mk(sph,em,th*.6*(x>0?-1:1),-h-th*.3,th*.45,low),th*.36,th*.6,th*.36))}
- if(end==='foot')scl(mk(sph,em,0,-h-th*.15,th*.85,low),th*1.1,th*.65,th*2);
+ if(arm)ns(scl(mk(x>0?G_HL:G_HR,em,0,-h,0,low),th*.95,th*.95,th*.95));
+ if(end==='foot')scl(mk(G_FT,em,0,-h+th*.2,0,low),th,th,th);
  gp.userData.low=low;gp.userData.n=gp.children.length;return gp}
 function fixL(gp){if(!gp||!gp.userData.low||gp.userData.fx)return;gp.userData.fx=1;const low=gp.userData.low,h=-low.position.y;
  for(const c of gp.children.slice(gp.userData.n)){low.add(c);c.position.y+=h}}
 function bendH(o){if(!o._fx){o._fx=1;[o.armL,o.armR,o.legL,o.legR].forEach(fixL)}
  for(const l of[o.legL,o.legR])if(l&&l.userData.low)l.userData.low.rotation.x=Math.max(0,l.rotation.x)*1.4+.06;
  for(const a of[o.armL,o.armR])if(a&&a.userData.low)a.userData.low.rotation.x=-.28-Math.max(0,-a.rotation.x)*.35}
-function face(hd,sk,r,eyes,brow,mouth){ns(scl(mk(sph,sk,0,-r*.42,r*.3,hd),r*.72,r*.5,r*.68));
- ns(scl(mk(sph,sk,0,-r*.08,r*.98,hd),r*.15,r*.24,r*.2));
- for(const s of[-1,1]){ns(scl(mk(sph,sk,s*r*.97,-r*.02,0,hd),r*.12,r*.26,r*.18));
-  if(eyes){ns(scl(mk(sph,eyeW,s*r*.36,r*.14,r*.84,hd),r*.18,r*.12,r*.08));ns(scl(mk(sph,eyes,s*r*.36,r*.14,r*.9,hd),r*.09,r*.1,r*.05))}
-  if(brow)ns(scl(mk(box,brow,s*r*.37,r*.33,r*.88,hd),r*.34,r*.07,r*.08)).rotation.z=-s*.12}
- if(mouth)ns(scl(mk(sph,lipM,0,-r*.42,r*.88,hd),r*.22,r*.05,r*.06))}
-const torsoG=new W.LatheGeometry([[0,-.5],[.6,-.5],[.66,-.3],[.6,-.05],[.76,.22],[.84,.38],[.62,.5],[.25,.56],[0,.56]].map(p=>new W.Vector2(p[0],p[1])),24);
+function face(hd,sk,r,eyes,brow,mouth){ns(scl(mk(G_FACE,sk,0,0,0,hd),r,r,r));
+ if(eyes){ns(scl(mk(G_EYEW,eyeW,0,0,0,hd),r,r,r));ns(scl(mk(G_IRIS,IRISM[Math.random()*IRISM.length|0],0,0,0,hd),r,r,r));ns(scl(mk(G_PUP,eyeD,0,0,0,hd),r,r,r))}
+ if(brow)ns(scl(mk(G_BROW,brow,0,0,0,hd),r,r,r));
+ if(mouth)ns(scl(mk(G_LIPS,lipM,0,0,0,hd),r,r,r))}
+// ===== anatomical shapes (built once, shared by every character) =====
+function gx(geo,px,py,pz,sx,sy,sz,rx=0,ry=0,rz=0){const g=geo.clone();g.applyMatrix4(new W.Matrix4().compose(new W.Vector3(px,py,pz),new W.Quaternion().setFromEuler(new W.Euler(rx,ry,rz)),new W.Vector3(sx,sy,sz)));return g}
+function mergeG(list){let n=0,ni=0;for(const g of list){n+=g.attributes.position.count;ni+=g.index?g.index.count:g.attributes.position.count}
+ const P=new Float32Array(n*3),N=new Float32Array(n*3),U=new Float32Array(n*2),I=new Uint32Array(ni);let o=0,io=0;
+ for(const g of list){const c=g.attributes.position.count;P.set(g.attributes.position.array,o*3);N.set(g.attributes.normal.array,o*3);if(g.attributes.uv)U.set(g.attributes.uv.array,o*2);
+  if(g.index){for(let i=0;i<g.index.count;i++)I[io++]=g.index.array[i]+o}else for(let i=0;i<c;i++)I[io++]=i+o;o+=c}
+ const r=new W.BufferGeometry();r.setAttribute('position',new W.BufferAttribute(P,3));r.setAttribute('normal',new W.BufferAttribute(N,3));r.setAttribute('uv',new W.BufferAttribute(U,2));r.setIndex(new W.BufferAttribute(I,1));return r}
+const lat=(pts,seg=14)=>new W.LatheGeometry(pts.map(p=>new W.Vector2(p[0],p[1])),seg);
+const S1=new W.SphereGeometry(1,14,10),C1=new W.CylinderGeometry(1,1,1,10);
+const G_UA=lat([[0,.06],[.82,.02],[1.04,-.18],[1.02,-.42],[.86,-.72],[.74,-.93],[0,-1.02]]);
+const G_FA=lat([[0,.04],[.84,0],[1,-.18],[.92,-.48],[.66,-.86],[.6,-.98],[0,-1.02]]);
+const G_TH=lat([[0,.06],[.98,0],[1.08,-.22],[.98,-.58],[.76,-.92],[0,-1.03]]);
+const G_CA=lat([[0,.04],[.8,0],[.98,-.24],[.9,-.5],[.6,-.84],[.5,-.98],[0,-1.02]]);
+function handG(s){const p=[gx(S1,0,-.75,0,.82,.95,.4)];const fx=[-.52,-.18,.16,.5],fl=[.62,.82,.88,.78];
+ fx.forEach((x,i)=>{const L=fl[i];p.push(gx(C1,x,-1.55-L*.27,.02,.15,L*.55,.15),gx(S1,x,-1.55,.02,.17,.17,.17),gx(C1,x,-1.55-L*.55-L*.2,.12,.13,L*.42,.13,-.45),gx(S1,x,-1.55-L*.95,.2,.13,.13,.13))});
+ p.push(gx(C1,s*.72,-.95,.28,.17,.7,.17,-.55,0,s*.55),gx(S1,s*.92,-1.25,.46,.15,.15,.15));return mergeG(p)}
+const G_HR=handG(1),G_HL=handG(-1);
+const G_FT=mergeG([gx(S1,0,-.32,.95,1.05,.52,2.05),gx(S1,0,-.28,-.35,.95,.6,.95),gx(C1,0,-.72,.55,1,.12,2.4)]);
+const G_FACE=mergeG([gx(S1,0,-.42,.3,.72,.5,.68),gx(S1,0,-.78,.6,.3,.24,.26),gx(S1,.5,-.1,.7,.28,.2,.22),gx(S1,-.5,-.1,.7,.28,.2,.22),gx(S1,0,.3,.8,.6,.13,.22),
+ gx(new W.CylinderGeometry(.06,.12,.5,8),0,-.02,.98,1,1,1,.32),gx(S1,0,-.22,1.06,.14,.12,.13),gx(S1,.1,-.25,1,.08,.06,.08),gx(S1,-.1,-.25,1,.08,.06,.08),
+ gx(S1,.97,-.02,0,.12,.27,.18),gx(S1,-.97,-.02,0,.12,.27,.18),gx(S1,.36,.23,.82,.2,.08,.13),gx(S1,-.36,.23,.82,.2,.08,.13),gx(S1,0,-.58,.78,.24,.07,.14)]);
+const G_EYEW=mergeG([gx(S1,.36,.13,.82,.17,.115,.08),gx(S1,-.36,.13,.82,.17,.115,.08),gx(S1,.33,.17,.935,.018,.018,.012),gx(S1,-.39,.17,.935,.018,.018,.012)]);
+const G_IRIS=mergeG([gx(S1,.36,.13,.88,.085,.09,.035),gx(S1,-.36,.13,.88,.085,.09,.035)]);
+const G_PUP=mergeG([gx(S1,.36,.13,.915,.04,.045,.015),gx(S1,-.36,.13,.915,.04,.045,.015),gx(C1,.36,.205,.9,.17,.025,.035,Math.PI/2,0,Math.PI/2),gx(C1,-.36,.205,.9,.17,.025,.035,Math.PI/2,0,Math.PI/2)]);
+const G_BROW=mergeG([gx(C1,.37,.35,.87,.04,.34,.05,0,0,Math.PI/2-.12),gx(C1,-.37,.35,.87,.04,.34,.05,0,0,Math.PI/2+.12)]);
+const G_LIPS=mergeG([gx(S1,0,-.4,.9,.21,.05,.07),gx(S1,0,-.47,.88,.18,.06,.08)]);
+const IRISM=[0x4a2a14,0x2e1a0c,0x6a5a2a,0x3a6a4a,0x3a6aa8,0x5a4a3a].map(c=>std(c,.2,0,{emissive:L(c),emissiveIntensity:.15}));
+const torsoG=mergeG([lat([[0,-.52],[.62,-.5],[.7,-.36],[.64,-.14],[.6,0],[.7,.18],[.8,.32],[.84,.42],[.7,.52],[.3,.58],[0,.6]],24),gx(S1,.32,.3,.5,.36,.22,.2),gx(S1,-.32,.3,.5,.36,.22,.2),gx(S1,.78,.42,0,.24,.2,.26),gx(S1,-.78,.42,0,.24,.2,.26),gx(S1,0,.53,-.12,.55,.12,.34),gx(S1,0,-.38,-.32,.5,.24,.26)]);
 
 // hero — knight
 const P=new W.Group();S.add(P);
@@ -512,7 +539,7 @@ for(let k=0;k<6;k++){const a=k/6*6.28;scl(mk(cyl,woodM,VX+Math.cos(a)*.35,GY(VX,
 const flame=new W.Sprite(new W.SpriteMaterial({map:glowT,color:0xff8a30,transparent:true,depthWrite:false,blending:W.AdditiveBlending}));flame.position.set(VX,GY(VX,VZ)+.6,VZ);flame.scale.setScalar(1.4);S.add(flame);
 function girl(o){
  const g=new W.Group(),b=new W.Group();g.add(b);
- const skin=std(o.skin,.55),hair=std(o.hair,.45,.05),dress=std(o.dress,.75),trim=std(0xe6b34a,.3,1),sash=std(o.sash,.6),eye=std(o.eye,.2),wht=new W.MeshBasicMaterial({color:0xffffff});
+ const skin=skinM(o.skin),hair=std(o.hair,.45,.05),dress=std(o.dress,.75),trim=std(0xe6b34a,.3,1),sash=std(o.sash,.6),eye=std(o.eye,.2),wht=new W.MeshBasicMaterial({color:0xffffff});
  scl(mk(cone,dress,0,.62,0,b),.52,1.25,.52);
  scl(mk(new W.CylinderGeometry(1,1,1,20,1,true),trim,0,.02,0,b),.52,.05,.52);
  scl(mk(sph,dress,0,1.36,0,b),.24,.32,.19);
@@ -597,7 +624,7 @@ function tower(i,x,z){const T=TEAM[i],g=new W.Group(),y=GY(x,z)-.2;g.position.se
  const b={team:i,type:'tower',x,z,r:1.6,hp:2200,max:2200,hy:y+7.8,cd:0,rng:15,dmg:80,g,cr,bar,fg,dead:false,fl:0,mats:[sm]};builds.push(b);return b}
 // people
 function person(team,kind){const T=TEAM[team],g=new W.Group(),b=new W.Group();g.add(b);
- const civ=kind==='civ',cl=std(civ?[0x8a6a4a,0x6a7a4a,0x9a4a3a,0x4a5a7a,0xb89a6a][Math.random()*5|0]:T.sol,.8),ar=std(T.arm,.35,.85),sk=std([0xe8c4a4,0xd8a888,0xc49070][Math.random()*3|0],.6),dk=std(0x2a2220,.85);
+ const civ=kind==='civ',cl=std(civ?[0x8a6a4a,0x6a7a4a,0x9a4a3a,0x4a5a7a,0xb89a6a][Math.random()*5|0]:T.sol,.8),ar=std(T.arm,.35,.85),sk=skinM([0xe8c4a4,0xd8a888,0xc49070,0xa8785a][Math.random()*4|0]),dk=std(0x2a2220,.85);
  scl(mk(torsoG,civ?cl:ar,0,1.32,0,b),.33,.72,.25);scl(mk(box,cl,0,1.12,.2,b),.36,.6,.05);scl(mk(cyl,sk,0,1.74,0,b),.07,.14,.07);
  if(civ)scl(mk(cone,cl,0,.75,0,b),.36,.7,.36);
  const hd=new W.Group();hd.position.set(0,1.88,0);b.add(hd);scl(mk(sph,sk,0,0,0,hd),.19,.21,.2);face(hd,sk,.2,eyeD,browM,1);
@@ -718,7 +745,7 @@ function label(t,col){const c=document.createElement('canvas');c.width=512;c.hei
  const tx=new W.CanvasTexture(c);tx.anisotropy=4;const sp=new W.Sprite(new W.SpriteMaterial({map:tx,transparent:true,depthWrite:false}));sp.scale.set(2.6,.49,1);S.add(sp);return sp}
 // gnome Sodik & elf
 function gnome(){const g=new W.Group(),b=new W.Group();g.add(b);
- const tu=std(0x2a4a8a,.75),hat=std(0xb82a2a,.7),bd=std(0xefeae0,.85),sk=std(0xe8b894,.6),bt=std(0x4a2e1a,.7),bl=std(0x6a4a2a,.6),mt=std(0xb8c0cc,.3,.9);
+ const tu=std(0x2a4a8a,.75),hat=std(0xb82a2a,.7),bd=std(0xefeae0,.85),sk=skinM(0xe8b894),bt=std(0x4a2e1a,.7),bl=std(0x6a4a2a,.6),mt=std(0xb8c0cc,.3,.9);
  scl(mk(sph,tu,0,1.05,0,b),.44,.5,.4);scl(mk(cyl,bl,0,.98,0,b),.43,.1,.39);scl(mk(box,std(0xe6b34a,.3,1),0,.98,.39,b),.12,.1,.03);
  const hd=new W.Group();hd.position.set(0,1.68,.03);b.add(hd);
  scl(mk(sph,sk,0,0,0,hd),.27,.27,.26);scl(mk(sph,std(0xe09a80,.5),0,-.02,.27,hd),.085,.08,.08);
@@ -729,7 +756,7 @@ function gnome(){const g=new W.Group(),b=new W.Group();g.add(b);
  scl(mk(cyl,bl,0,-.55,.2,armR),.03,.03,.8).rotation.x=Math.PI/2;scl(mk(box,mt,0,-.55,.62,armR),.32,.18,.18);
  g.scale.setScalar(.8);return{g,b,armL,armR,legL,legR,hd,mats:[tu]}}
 function elf(){const g=new W.Group(),b=new W.Group();g.add(b);
- const tu=std(0x2f6a3a,.7),cl=std(0x1e3a28,.85,0,{side:W.DoubleSide}),sk=std(0xf2dcc8,.55),hr=std(0xe4dcc8,.45),lt=std(0x5a3a20,.7),gd=std(0xc8d8e0,.25,1);
+ const tu=std(0x2f6a3a,.7),cl=std(0x1e3a28,.85,0,{side:W.DoubleSide}),sk=skinM(0xf2dcc8),hr=std(0xe4dcc8,.45),lt=std(0x5a3a20,.7),gd=std(0xc8d8e0,.25,1);
  scl(mk(cyl,tu,0,1.4,0,b),.24,.72,.19);scl(mk(cone,tu,0,.95,0,b),.3,.5,.26);scl(mk(cyl,lt,0,1.1,0,b),.25,.07,.2);
  const cape=mk(new W.PlaneGeometry(.75,1.4),cl,0,1.2,-.24,b);cape.rotation.x=.08;
  const hd=new W.Group();hd.position.set(0,1.98,0);b.add(hd);
@@ -745,7 +772,7 @@ function elf(){const g=new W.Group(),b=new W.Group();g.add(b);
 // ===== allies & kraken =====
 function hlim(b,x,y,len,th,m1,m2){return limb2(b,x,y,len,th,m1,m2||m1,y>1.1?'hand':'foot')}
 function alpomish(){const g=new W.Group(),b=new W.Group();g.add(b);
- const sk=std(0xc98e62,.6),cp=std(0x1f5a3a,.75),gd=std(0xe6b34a,.25,1),st=std(0xb8c0cc,.3,.9),dk=std(0x1a1410,.7),lt=std(0x4a2e1a,.7);
+ const sk=skinM(0xc98e62),cp=std(0x1f5a3a,.75),gd=std(0xe6b34a,.25,1),st=std(0xb8c0cc,.3,.9),dk=std(0x1a1410,.7),lt=std(0x4a2e1a,.7);
  scl(mk(cyl,cp,0,1.38,0,b),.38,.7,.29);scl(mk(sph,cp,0,1.68,0,b),.46,.25,.32);
  scl(mk(cone,cp,0,.85,0,b),.52,.85,.46);scl(mk(cyl,gd,0,1.08,0,b),.4,.12,.32);
  scl(mk(box,gd,0,1.38,.28,b),.06,.62,.02);scl(mk(box,gd,0,.7,.38,b),.06,.6,.02);
@@ -760,7 +787,7 @@ function alpomish(){const g=new W.Group(),b=new W.Group();g.add(b);
  for(let k=0;k<6;k++){const a=k/6*6.28,c=scl(mk(cone,gd,Math.cos(a)*.18,-.75+Math.sin(a)*.18,.9,armR),.05,.14,.05);c.rotation.z=a-Math.PI/2}
  g.scale.setScalar(1.35);return{g,b,armL,armR,legL,legR,hd,mats:[cp]}}
 function burgut(){const g=new W.Group(),b=new W.Group();g.add(b);
- const lt=std(0x4a3424,.7),hd2=std(0x33261c,.8),sk=std(0xd8a888,.6),wg=std(0x8a6a4a,.8,0,{side:W.DoubleSide}),wt=std(0xeee6d8,.7,0,{side:W.DoubleSide}),st=std(0xdfe6ee,.2,1);
+ const lt=std(0x4a3424,.7),hd2=std(0x33261c,.8),sk=skinM(0xd8a888),wg=std(0x8a6a4a,.8,0,{side:W.DoubleSide}),wt=std(0xeee6d8,.7,0,{side:W.DoubleSide}),st=std(0xdfe6ee,.2,1);
  scl(mk(cyl,lt,0,1.32,0,b),.25,.66,.2);scl(mk(box,std(0xa83a2a,.7),0,1.6,.05,b),.42,.1,.3);
  const hd=new W.Group();hd.position.set(0,1.86,0);b.add(hd);scl(mk(sph,sk,0,0,0,hd),.18,.2,.19);face(hd,sk,.19,0,0,1);scl(mk(sph,hd2,0,.05,-.04,hd),.22,.24,.22);scl(mk(box,std(0x111111,.5),0,.02,.17,hd),.26,.06,.04);
  for(const s of[-1,1]){const w=mk(new W.PlaneGeometry(.7,1.1),wg,s*.38,1.3,-.2,b);w.rotation.set(.2,s*.5,s*.2);const tp=mk(new W.PlaneGeometry(.7,.3),wt,0,-.65,0,w)}
@@ -768,7 +795,7 @@ function burgut(){const g=new W.Group(),b=new W.Group();g.add(b);
  for(const a of[armL,armR])scl(mk(box,st,0,-.65,.2,a),.03,.03,.35);
  return{g,b,armL,armR,legL,legR,hd,mats:[lt]}}
 function seaGuard(){const g=new W.Group(),b=new W.Group();g.add(b);
- const ar=std(0x2a8a86,.35,.6,{map:stoneTex}),sk=std(0xc48a64,.6),hr=std(0x14141e,.5),sv=std(0xd8e0e8,.2,1),cr=std(0xd8604a,.4);
+ const ar=std(0x2a8a86,.35,.6,{map:stoneTex}),sk=skinM(0xc48a64),hr=std(0x14141e,.5),sv=std(0xd8e0e8,.2,1),cr=std(0xd8604a,.4);
  scl(mk(cyl,ar,0,1.35,0,b),.33,.7,.26);scl(mk(sph,ar,0,1.66,0,b),.42,.22,.3);scl(mk(cone,std(0x1e5a5a,.6),0,.9,0,b),.42,.6,.4);
  const hd=new W.Group();hd.position.set(0,2.02,0);b.add(hd);scl(mk(sph,sk,0,0,0,hd),.19,.22,.2);face(hd,sk,.2,0,hr,1);scl(mk(sph,hr,0,.05,-.04,hd),.21,.22,.21);scl(mk(sph,hr,0,-.3,-.14,hd),.19,.45,.09);
  for(const s of[-1,1])scl(mk(sph,std(0x2a1a10,.3),s*.07,.02,.18,hd),.03,.035,.02);
@@ -865,7 +892,7 @@ const SKINS=[0xf0d0b4,0xe0b894,0xc89070,0xa06a4a],HAIRS=[0x1a1410,0x3a2414,0x6a3
 const pk=a=>a[Math.random()*a.length|0];
 const CLS={knight:{hp:520,dmg:30,rng:2,cd:1},warrior:{hp:470,dmg:38,rng:2.2,cd:1.2},ranger:{hp:360,dmg:26,rng:12,cd:1.1,shot:'arrow'},mage:{hp:330,dmg:34,rng:13,cd:1.4,shot:'bolt'}};
 function heroModel(cls,fem,team){const g=new W.Group(),b=new W.Group();g.add(b);
- const tc=TEAM[team],pri=std(Math.random()<.5?tc.sol:pk(PAL),.75),sec=std(pk(PAL),.7),[mc,mm]=pk(METS),met=std(mc,.3,mm),sk=std(pk(SKINS),.6),hr=std(pk(HAIRS),.5),bt=std(pk([0x3a2a1e,0x2a2220,0x4a3a2a]),.8),wd=std(0x5a3a1e,.75);
+ const tc=TEAM[team],pri=std(Math.random()<.5?tc.sol:pk(PAL),.75),sec=std(pk(PAL),.7),[mc,mm]=pk(METS),met=std(mc,.3,mm),sk=skinM(pk(SKINS)),hr=std(pk(HAIRS),.5),bt=std(pk([0x3a2a1e,0x2a2220,0x4a3a2a]),.8),wd=std(0x5a3a1e,.75);
  const plate=cls==='knight'||(cls==='warrior'&&Math.random()<.5);
  scl(mk(torsoG,plate?met:pri,0,1.32,0,b),.33,.72,.25);
  scl(mk(cyl,bt,0,1.0,0,b),.31,.09,.24);ns(scl(mk(box,met,0,1.0,.24,b),.1,.09,.03));
@@ -908,7 +935,7 @@ const ANI=[
  {n:'Zulmat',cls:'warrior',sp:'shadow',hair:0x8a2030,c1:0xd8ccb0,c2:0xd8a040,acc:0x5a4a3a,eye:0xffb040,fx:0xa040ff,w:'sword',style:'tail',scarf:1,coat:1,role:'hunt'},
  {n:'Ruxsor',cls:'ranger',sp:'wind',hair:0x3aa86a,c1:0xe8e0c8,c2:0x2f7a4a,acc:0x6a4a2a,eye:0x40e080,fx:0x80ffb0,w:'bow',style:'braids',fem:1,role:'lane'}];
 function animeModel(d){const g=new W.Group(),b=new W.Group();g.add(b);
- const sk=std(0xf6dcc8,.5),hr=std(d.hair,.4),c1=std(d.c1,.65),c2=std(d.c2,.6),ac=std(d.acc,.3,.7),ir=std(d.eye,.2,0,{emissive:L(d.eye),emissiveIntensity:.35});
+ const sk=skinM(0xf6dcc8),hr=std(d.hair,.4),c1=std(d.c1,.65),c2=std(d.c2,.6),ac=std(d.acc,.3,.7),ir=std(d.eye,.2,0,{emissive:L(d.eye),emissiveIntensity:.35});
  scl(mk(torsoG,c1,0,1.34,0,b),.28,.68,.21);scl(mk(cyl,c2,0,1.02,0,b),.27,.1,.21);
  if(d.coat)scl(mk(new W.ConeGeometry(1,1,20,1,true),c1,0,.62,-.02,b),.36,.95,.3);
  else scl(mk(new W.ConeGeometry(1,1,20,1,true),c2,0,.82,0,b),.32,.42,.27);

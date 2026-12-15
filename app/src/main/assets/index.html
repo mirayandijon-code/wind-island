@@ -750,7 +750,7 @@ function die(){pDead=true;flying=false;respT=6;hp=0;hpUI();P.visible=false;toast
 let LV=1,XP=0,BD=0,MH=500,SPD=7;
 const XPV={rabbit:5,deer:8,wolf:20,skeleton:25,demon:30,mage:35,bear:45,golem:120,kraken:600,sword:15,archer:15,heavy:40,tower:300,keep:2000,crystal:50,hero:150,rival:4000,king:8000,final:250000,dragon_fire:3000,dragon_ice:3000,dragon_poison:3000,dragon_storm:3000,dragon_gold:3000,guard:60,citizen:5};
 const need=l=>Math.round(120+l*80+l*l*1.6);
-function stats(){MH=500+(LV-1)*120;PD=Math.round((40+(LV-1)*24+BD)*wpnFor(LV).m);SPD=7+Math.min(3,(LV-1)*.05);const at=Math.floor((LV-1)/5);if(at*2+(LV>=999?1:0)!==armorKey)applyArmor(at);if(typeof legionSync==='function')legionSync();if(typeof rivalSync==='function'&&typeof RIV!=='undefined')rivalSync()}
+function stats(){try{tierSync()}catch(e){}MH=500+(LV-1)*120;PD=Math.round((40+(LV-1)*24+BD)*wpnFor(LV).m);SPD=7+Math.min(3,(LV-1)*.05);const at=Math.floor((LV-1)/5);if(at*2+(LV>=999?1:0)!==armorKey)applyArmor(at);if(typeof legionSync==='function')legionSync();if(typeof rivalSync==='function'&&typeof RIV!=='undefined')rivalSync()}
 function lvUI(){$('lvn').textContent=LV;$('xp').style.width=(LV>=999?100:XP/need(LV)*100)+'%';$('xpn').textContent=LV>=999?'MAX':XP+' / '+need(LV)}
 function gainXP(k,mul=1){const v=Math.max(1,Math.round((XPV[k]||10)*mul));if(LV>=999)return;XP+=v;let up=false;
  while(LV<999&&XP>=need(LV)){XP-=need(LV);LV++;up=true}
@@ -1162,7 +1162,7 @@ function special(h,tg,tx,tz){const d=h.ani,y=GY(tx,tz)+1.2;h.spc=7;h.at=.5;
  else if(d.sp==='wind'){const list=foesNear(h,h.x,h.z,16).slice(0,4);for(const o of list)shoot(h.x,GY(h.x,h.z)+1.6,h.z,o,h.dmg*1.6,0,h,'arrow');fx(h.x,GY(h.x,h.z)+1.4,h.z,d.fx,5,.6)}}
 function heroHurt(h,dmg,src,fromBeast){if(h.dead)return;h.hp-=dmg;h.fl=.15;
  if(h.hp<=0){h.dead=true;h.rt=14;h.g.visible=false;h.lb.visible=false;
-  if(src&&src.isH)heroXP(src,'hero');else credit(fromBeast?{}:src,h.rival?'rival':'hero',h.rival?1+LV*.05:1);if(h.rival){h.rt=40;toast('Sarvar yengildi! U qaytib keladi...')}
+  if(src&&src.isH)heroXP(src,'hero');else credit(fromBeast?{}:src,h.rival?'rival':'hero',h.rival?1+LV*.05:1);if(h.rival){h.rt=40;toast('Malgrim the Bloodreaver yengildi! U qaytib keladi...')}
   if(Math.hypot(h.x-px,h.z-pz)<45)toast(`${h.n} yiqildi`)}}
 function nav(h,tx,tz){for(let i=0;i<2;i++){const c=CAST[i],dir=i?-1:1,inH=Math.abs(h.x-c.x)<13.6&&Math.abs(h.z)<13.6,inT=Math.abs(tx-c.x)<13.6&&Math.abs(tz)<13.6;
  if(inH&&!inT)return dir*(h.x-c.x)<10.5?{x:c.x+dir*11,z:0}:{x:c.x+dir*16,z:0};
@@ -1451,15 +1451,15 @@ function rivalModel(){const g=new W.Group(),b=new W.Group();g.add(b);
  const au=new W.Sprite(new W.SpriteMaterial({map:glowT,color:0xff2a10,transparent:true,opacity:.3,depthWrite:false,blending:W.AdditiveBlending}));au.position.y=1.2;au.scale.setScalar(3.2);b.add(au);
  g.scale.setScalar(1.08);S.add(g);return{g,b,armL,armR,legL,legR,hd,mats:[met]}}
 let RIV=null;
-{const m=rivalModel(),p=landSpot(120,{x:PLX,z:PLZ});RIV=Object.assign({n:'Sarvar — raqib',team:1,cls:'warrior',isH:1,rival:1,lv:1,xp:0,kills:0,x:p.x,z:p.z,rot:0,r:.5,dead:false,rt:0,cd:1,at:0,fl:0,kx:0,kz:0,tg:null,th:0,ph:0,mv:0,mode:'fight',role:'hunt',wp:null,rng:2.6,cdr:.9,lc:'#ff6a5a',sk1:6,sk2:12,sk3:20},m);heroes.push(RIV)}
+{const m=rivalModel(),p=landSpot(120,{x:PLX,z:PLZ});RIV=Object.assign({n:'Malgrim the Bloodreaver',team:1,cls:'warrior',isH:1,rival:1,lv:1,xp:0,kills:0,x:p.x,z:p.z,rot:0,r:.5,dead:false,rt:0,cd:1,at:0,fl:0,kx:0,kz:0,tg:null,th:0,ph:0,mv:0,mode:'fight',role:'hunt',wp:null,rng:2.6,cdr:.9,lc:'#ff6a5a',sk1:6,sk2:12,sk3:20},m);heroes.push(RIV)}
 function rivalSync(){if(!RIV)return;const lv=Math.min(1000,Math.max(1,LV+1+Math.floor(RIV.kills/6)));const ch=lv!==RIV.lv;RIV.lv=lv;
  const f=RIV.max?RIV.hp/RIV.max:1;RIV.max=Math.round((500+(lv-1)*120)*1.2);RIV.hp=Math.max(1,Math.round(RIV.max*f));RIV.dmg=Math.round((500+(lv-1)*120)*.035);RIV.spd=7+Math.min(3,(lv-1)*.05);if(ch||!RIV.lb)setHLabel(RIV)}
 function rivalStep(dt){const R=RIV;if(!R||R.dead||pDead)return;R.sk1-=dt;R.sk2-=dt;R.sk3-=dt;const d=Math.hypot(px-R.x,pz-R.z);
  if(d<30&&R.tg===PL)bossShown=R;
  if(R.tg!==PL)return;
- if(R.sk1<=0&&d<14&&d>4){R.sk1=6;const a=Math.atan2(px-R.x,pz-R.z);for(let k=0;k<6;k++){const f=k/5;fx(R.x+(px-R.x)*f,GY(R.x,R.z)+1.2,R.z+(pz-R.z)*f,0xff3020,1.8,.4)}R.x=px-Math.sin(a)*1.6;R.z=pz-Math.cos(a)*1.6;R.rot=a;R.at=.4;hurt(Math.round(R.dmg*2.5),Math.sin(a),Math.cos(a),'Sarvar: Qonli hamla')}
- if(R.sk2<=0&&d<9){R.sk2=12;R.at=.6;const y=GY(R.x,R.z)+.3;fx(R.x,y+1,R.z,0xff2010,12,.6);for(let i=0;i<14;i++){const a=i/14*6.283;fx(R.x+Math.cos(a)*5,y,R.z+Math.sin(a)*5,0xff6a30,2,.5)}burst(R.x,y+1,R.z,40,12,1);if(d<7)hurt(Math.round(R.dmg*5),(px-R.x)/(d||1),(pz-R.z)/(d||1),'Sarvar: Qizil qilich');shake=.4}
- if(R.sk3<=0&&R.hp<R.max*.5){R.sk3=20;R.hp=Math.min(R.max,R.hp+R.max*.4);fx(R.x,GY(R.x,R.z)+1.3,R.z,0xff6a5a,5,.7);toast('Sarvar jonini tikladi!')}}
+ if(R.sk1<=0&&d<14&&d>4){R.sk1=6;const a=Math.atan2(px-R.x,pz-R.z);for(let k=0;k<6;k++){const f=k/5;fx(R.x+(px-R.x)*f,GY(R.x,R.z)+1.2,R.z+(pz-R.z)*f,0xff3020,1.8,.4)}R.x=px-Math.sin(a)*1.6;R.z=pz-Math.cos(a)*1.6;R.rot=a;R.at=.4;hurt(Math.round(R.dmg*2.5),Math.sin(a),Math.cos(a),'Malgrim: Qonli hamla')}
+ if(R.sk2<=0&&d<9){R.sk2=12;R.at=.6;const y=GY(R.x,R.z)+.3;fx(R.x,y+1,R.z,0xff2010,12,.6);for(let i=0;i<14;i++){const a=i/14*6.283;fx(R.x+Math.cos(a)*5,y,R.z+Math.sin(a)*5,0xff6a30,2,.5)}burst(R.x,y+1,R.z,40,12,1);if(d<7)hurt(Math.round(R.dmg*5),(px-R.x)/(d||1),(pz-R.z)/(d||1),'Malgrim: Qizil qilich');shake=.4}
+}
 // ===== spirit legion: after level 50 every level-up adds one boss-strength knight =====
 var LGM=null,legion=[],LGMAX=MOB?8:12;
 function lgMats(){if(!LGM)LGM={met:std(0xd2d8e0,.3,.9),trim:std(0xe6b34a,.25,1,{emissive:L(0xffe08a),emissiveIntensity:.4}),cloth:std(0x7a1420,.85,0,{side:W.DoubleSide}),
@@ -1651,7 +1651,7 @@ const trail=new W.Mesh(trG,new W.MeshBasicMaterial({vertexColors:true,transparen
 const trHist=[];const tv1=new W.Vector3(),tv2=new W.Vector3();
 const arcs=[],bolts=[],boltG=new W.BoxGeometry(1,1,1);
 // spark / star particles
-const SPN=600,spPos=new Float32Array(SPN*3),spCol=new Float32Array(SPN*3),spV=[],spG=new W.BufferGeometry();let spI=0;
+const SPN=MOB?800:1100,spPos=new Float32Array(SPN*3),spCol=new Float32Array(SPN*3),spV=[],spG=new W.BufferGeometry();let spI=0;
 spG.setAttribute('position',new W.BufferAttribute(spPos,3));spG.setAttribute('color',new W.BufferAttribute(spCol,3));
 for(let i=0;i<SPN;i++){spV.push({x:0,y:-999,z:0,vx:0,vy:0,vz:0,l:0,l0:1,g:0,dr:0,tw:0,c:[1,1,1]});spPos[i*3+1]=-999}
 const sparks=new W.Points(spG,new W.PointsMaterial({size:.26,map:glowT,vertexColors:true,transparent:true,blending:W.AdditiveBlending,depthWrite:false}));sparks.frustumCulled=false;S.add(sparks);
@@ -1679,24 +1679,56 @@ function slashArc(step){const E=EL[step],grp=new W.Group();grp.position.set(px,p
   const m=new W.Mesh(g,new W.MeshBasicMaterial({color:E.arc[j],transparent:true,opacity:1,blending:W.AdditiveBlending,depthWrite:false,side:W.DoubleSide}));
   if(step!==3)m.rotation.x=-Math.PI/2;if(step===2)m.rotation.z=Math.PI;grp.add(m)}
  arcs.push({grp,t:0,life:step===3?.35:.25,big:step===3});
- const fx0=Math.sin(rot),fz0=Math.cos(rot),cx=px+fx0*1.6,cz=pz+fz0*1.6,cy=py+1.2;
+ tierSlash(step);const fx0=Math.sin(rot),fz0=Math.cos(rot),cx=px+fx0*1.6,cz=pz+fz0*1.6,cy=py+1.2;
  if(step===1){for(let i=0;i<9;i++){const a=-1.2+i/8*2.4,ca=rot+a,x=px+Math.sin(ca)*1.8,z=pz+Math.cos(ca)*1.8;fx(x,cy,z,i%2?0xff5a10:0xffb030,1.6,.45);
    for(let k=0;k<4;k++)emit(x,cy,z,rnd(-1,1),rnd(1,4),rnd(-1,1),rnd(.4,.9),1)}}
  if(step===2){for(let i=0;i<3;i++){const a=-.9+i*.9,ca=rot+a;bolt(px+Math.sin(ca)*.6,cy+.3,pz+Math.cos(ca)*.6,px+Math.sin(ca)*3,cy-.4+rnd(-.3,.3),pz+Math.cos(ca)*3,.05)}
   bolt(cx,cy+9,cz,cx,GY(cx,cz),cz,.09);fx(cx,cy,cz,0x9fe4ff,4,.18)}
  if(step===3){galaxy(cx,cy+.3,cz,2.2);for(let i=0;i<40;i++)emit(cx+rnd(-1.5,1.5),cy+rnd(-1,1.5),cz+rnd(-1.5,1.5),rnd(-1.5,1.5),rnd(-.5,1.5),rnd(-1.5,1.5),rnd(.6,1.3),3,1)}}
+
+// ===== level-based strike effects =====
+const FXT=[{n:'Oddiy zarba',c:[0xbfe8ff,0xffffff]},{n:'Zarba to\'lqini',c:[0x60e0ff,0xd0ffff]},{n:'Zumrad yoy',c:[0x30ff9a,0xc0ffe0]},{n:'Uchar o\'roq',c:[0xffd040,0xfff4c0]},{n:'Nur ustuni',c:[0xff4040,0xffc0a0]},
+ {n:'Girdob',c:[0xb050ff,0xf0c0ff]},{n:'Qora olov',c:[0xff2060,0x400010]},{n:'Osmon chaqmog\'i',c:[0x80c0ff,0xffffff]},{n:'X-kesim',c:[0xff8020,0xffe060]},{n:'Sehrli doira',c:[0x40fff0,0xff60ff]},
+ {n:'Yulduz portlashi',c:[0xffffff,0xffe080]},{n:'Qonli oy',c:[0xff1030,0xff8090]},{n:'Muz bo\'roni',c:[0xa0f0ff,0x4080ff]},{n:'Kamalak',c:[0xff4080,0x40ffb0]},{n:'Xaos',c:[0x9020ff,0xff2020]},{n:'Abadiy nur',c:[0xffffff,0xffd040]}];
+function fxTier(){return LV<100?Math.floor(LV/10):Math.min(15,10+Math.floor((LV-100)/150))}
+const h2a=h=>[(h>>16&255)/255,(h>>8&255)/255,(h&255)/255];
+EL[5]={trail:[1,1,1],arc:[0xffffff,0xffffff],num:'#ffffff',sp:[[1,1,1],[1,1,1],[1,1,1]],g:-1,dr:2};
+let curTier=-1;function tierSync(){const T=fxTier();if(T===curTier)return;const old=curTier;curTier=T;const c=FXT[T].c,a=h2a(c[0]),b=h2a(c[1]);
+ EL[5].trail=a;EL[5].arc=[c[0],c[1]];EL[5].num='#'+c[1].toString(16).padStart(6,'0');EL[5].sp=[a,b,[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2]];
+ if(old>=0&&T>old&&typeof run!=='undefined'&&run)setTimeout(()=>toast('Yangi zarba effekti: '+FXT[T].n+'!'),900)}
+let fxBud=0;
+function fxMesh(geo,col,x,y,z,life,o){const m=new W.Mesh(geo,new W.MeshBasicMaterial({color:col,transparent:true,opacity:1,blending:W.AdditiveBlending,depthWrite:false,side:W.DoubleSide})),g=new W.Group();g.position.set(x,y,z);g.add(m);S.add(g);arcs.push(Object.assign({grp:g,t:0,life},o||{}));return m}
+function tierHit(x,y,z,big){const T=curTier;if(T<1)return;const c=FXT[T].c,K=1+Math.min(2,LV/350)+(big?.4:0),gy=GY(x,z);
+ for(let i=0;i<Math.min(40,6+T*3);i++)emit(x,y,z,rnd(-1,1)*5*K,rnd(0,5)*K,rnd(-1,1)*5*K,rnd(.4,.9),5,T>=10?1:0);
+ if(fxBud<=0)return;fxBud--;
+ if(T>=1){const r=fxMesh(new W.RingGeometry(.6,.95,40),c[0],x,gy+.12,z,.45,{big:1,grow:2.5*K});r.rotation.x=-Math.PI/2}
+ if(T>=4){fxMesh(new W.CylinderGeometry(.5*K,.7*K,9*K,14,1,true),c[0],x,gy+4.5*K,z,.4,{grow:.3})}
+ if(T>=5){for(let i=0;i<24;i++){const a=i/24*6.28*2,r=.4+i*.06;emit(x+Math.cos(a)*r,gy+.2+i*.12,z+Math.sin(a)*r,-Math.sin(a)*3,1.5,Math.cos(a)*3,rnd(.5,.9),5,1)}}
+ if(T>=6){for(let i=0;i<12;i++)emit(x+rnd(-1,1),gy+.3,z+rnd(-1,1),rnd(-.6,.6),rnd(3,6),rnd(-.6,.6),rnd(.6,1.1),1)}
+ if(T>=7&&big){bolt(x+rnd(-.5,.5),y+12,z+rnd(-.5,.5),x,gy,z,.12);fx(x,y,z,c[1],4*K,.25)}
+ if(T>=10){const s=fxMesh(new W.SphereGeometry(1,16,12),c[1],x,y,z,.35,{grow:2.2*K});s.material.opacity=.7}}
+function tierSlash(step){const T=curTier;if(T<1)return;fxBud=MOB?2:3;const c=FXT[T].c,K=1+Math.min(1.5,LV/400),f0=Math.sin(rot),g0=Math.cos(rot),cy=py+1.2;
+ if(T>=2){const g=new W.Group();g.position.set(px,cy,pz);g.rotation.y=rot-Math.PI/2;S.add(g);
+  for(let j=0;j<(T>=8?2:1);j++){const m=new W.Mesh(new W.RingGeometry(2.1*K,2.5*K,48,1,-1.4,2.8),new W.MeshBasicMaterial({color:c[j%2],transparent:true,blending:W.AdditiveBlending,depthWrite:false,side:W.DoubleSide}));
+   m.rotation.x=-Math.PI/2;if(T>=8)m.rotation.y=j?.6:-.6;else if(step===2)m.rotation.z=Math.PI;g.add(m)}arcs.push({grp:g,t:0,life:.3,big:1})}
+ if(T>=3){const g=new W.Group();g.position.set(px+f0*1.5,cy,pz+g0*1.5);g.rotation.y=rot-Math.PI/2;S.add(g);
+  const m=new W.Mesh(new W.RingGeometry(1.2*K,1.7*K,32,1,-1.1,2.2),new W.MeshBasicMaterial({color:c[0],transparent:true,blending:W.AdditiveBlending,depthWrite:false,side:W.DoubleSide}));m.rotation.x=-Math.PI/2;g.add(m);
+  arcs.push({grp:g,t:0,life:.5,mv:{x:f0*26,z:g0*26},tr:1})}
+ if(T>=9&&step===3){const r=fxMesh(new W.RingGeometry(2.6*K,3*K,6,1),c[1],px,GY(px,pz)+.15,pz,.8,{grow:.6});r.rotation.x=-Math.PI/2;const r2=fxMesh(new W.RingGeometry(3.2*K,3.4*K,48),c[0],px,GY(px,pz)+.14,pz,.8,{grow:.6});r2.rotation.x=-Math.PI/2;shake=Math.max(shake,.15)}
+ if(T>=10&&step===3)shake=Math.max(shake,.22)}
+try{tierSync()}catch(e){}
 const nums=[];
 function hitFX(x,z,dmg,big,elo){const el=elo||combo||1,y=GY(x,z)+1.3,E=EL[el];
  burst(x,y,z,el===3?34:22,el===2?14:el===3?6:9,el);
  if(el===1){fx(x,y,z,0xff6a10,3,.3);fx(x,y+.6,z,0xffc040,2,.45)}
  if(el===2){bolt(x+rnd(-1,1),y+8,z+rnd(-1,1),x,y-1,z,.07);bolt(x,y,z,x+rnd(-2,2),y+rnd(-.5,1),z+rnd(-2,2),.035);fx(x,y,z,0xdff6ff,3.2,.15)}
  if(el===3){fx(x,y,z,0x7a40ff,3.6,.5);fx(x,y,z,0xffffff,1.4,.3)}
- if(nums.length<14){const lb=label(String(dmg),E.num);lb.position.set(x+rnd(-.4,.4),y+1,z);lb.scale.set(el===3?2.2:1.7,el===3?.42:.32,1);nums.push({lb,t:0})}}
+ tierHit(x,y,z,big);if(nums.length<14){const lb=label(String(dmg),curTier>=2?EL[5].num:E.num);lb.position.set(x+rnd(-.4,.4),y+1,z);lb.scale.set(el===3?2.2:1.7,el===3?.42:.32,1);nums.push({lb,t:0})}}
 function swordFX(t,dt){
  trailA=atkT>0?1:Math.max(0,trailA-dt*6);
  P.updateMatrixWorld(true);tipM.getWorldPosition(tv1);baseM.getWorldPosition(tv2);
  trHist.unshift([tv1.x,tv1.y,tv1.z,tv2.x,tv2.y,tv2.z]);if(trHist.length>TN2)trHist.pop();
- const el=combo||1,hot=EL[el].trail;
+ const el=combo||1,h0=EL[el].trail,tw0=curTier>=2?Math.min(.75,curTier*.06):0,hot=[0,1,2].map(i=>h0[i]*(1-tw0)+EL[5].trail[i]*tw0);
  for(let i=0;i<TN2;i++){const h=trHist[Math.min(i,trHist.length-1)],f=trailA*(1-i/TN2)**1.4,fl=el===2?(.6+Math.random()*.8):1;
   trPos.set(h,i*6);for(let k=0;k<3;k++){trCol[i*6+k]=hot[k]*f*1.3*fl;trCol[i*6+3+k]=hot[k]*f*.3}}
  trG.attributes.position.needsUpdate=true;trG.attributes.color.needsUpdate=true;trail.visible=trailA>0.01;
@@ -1705,7 +1737,7 @@ function swordFX(t,dt){
   if(el===2&&Math.random()<.35)bolt(tv2.x,tv2.y,tv2.z,tv1.x+rnd(-.4,.4),tv1.y+rnd(-.4,.4),tv1.z+rnd(-.4,.4),.025)}
  for(let i=arcs.length-1;i>=0;i--){const a=arcs[i];a.t+=dt;const k=a.t/a.life;
   if(a.gal){a.grp.children[0].rotation.z+=dt*a.spin;a.grp.scale.setScalar(.6+k*.9);a.grp.children.forEach(m=>m.material.opacity=Math.max(0,1-k*k))}
-  else{a.grp.scale.setScalar(1+k*(a.big?.9:.6));a.grp.children.forEach(m=>m.material.opacity=Math.max(0,1-k))}
+  else{if(a.mv){a.grp.position.x+=a.mv.x*dt;a.grp.position.z+=a.mv.z*dt}a.grp.scale.setScalar(1+k*(a.grow||(a.big?.9:.6)));a.grp.children.forEach(m=>m.material.opacity=Math.max(0,1-k))}
   if(k>=1){S.remove(a.grp);a.grp.traverse(m=>{if(m.geometry)m.geometry.dispose();if(m.material)m.material.dispose()});arcs.splice(i,1)}}
  for(let i=bolts.length-1;i>=0;i--){const b=bolts[i];b.t+=dt;const op=Math.max(0,1-b.t/b.life)*(Math.random()<.3?.3:1);b.grp.children.forEach(m=>m.material.opacity=op);
   if(b.t>=b.life){S.remove(b.grp);b.grp.children.forEach(m=>m.material.dispose());bolts.splice(i,1)}}

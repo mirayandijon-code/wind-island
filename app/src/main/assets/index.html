@@ -32,7 +32,9 @@ html,body{height:100%;overflow:hidden;background:#9cc3e0;font-family:'Baloo 2',s
 #bAtk{grid-area:atk;width:92px!important;height:92px!important;background:#b8322a!important;font-size:18px!important}
 #bSk{grid-area:sk;background:radial-gradient(circle at 50% 35%,#ffe38a,#d08f1e)!important;color:#3a2606!important;font-size:12px!important;line-height:1.05;border-color:#fff3c0!important;box-shadow:0 0 14px #ffc04088}#bSk.cd{background:#00000088!important;box-shadow:none}
 #bFly{grid-area:fly}#bFly.on{background:#3a8ad8!important;box-shadow:0 0 14px #8fd0ff}
-#bCmd{grid-area:cmd;background:#2a6a3a99!important}#bJmp{grid-area:jump}#bDash{grid-area:dash}
+#bCmd{grid-area:cmd;background:#2a6a3a99!important}#abBar{position:fixed;right:16px;bottom:206px;display:flex;gap:10px;z-index:5}#abBar button{position:relative;display:none;place-items:center;width:56px;height:56px;padding:0;border-radius:50%;border:3px solid #fff;touch-action:none}#abBar button.on{display:grid}#abBar button.cd svg{opacity:.3;filter:grayscale(1)}#abBar svg{pointer-events:none}
+@media (pointer:coarse){#abBar{right:calc(14px + env(safe-area-inset-right));bottom:calc(250px + env(safe-area-inset-bottom))}}
+#bJmp{grid-area:jump}#bDash{grid-area:dash}
 #ov{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(160deg,#2c4a66e6,#121c2af2);color:#fff;text-align:center;padding:24px}
 #ov h1{font-size:clamp(38px,9vw,56px);line-height:1.05;font-weight:800;color:#f3d27a;text-shadow:0 4px 0 #5a3d0a}
 #ov p{font-size:17px;max-width:440px;margin:14px auto 22px;line-height:1.45}
@@ -72,6 +74,12 @@ html,body{height:100%;overflow:hidden;background:#9cc3e0;font-family:'Baloo 2',s
 <div id="bmTip"><b id="bmTN"></b><span id="bmTS"></span><button id="bmGo">Teleport</button> <button id="bmCmd" style="background:#2a8a4a!important">⚑ Yordamchilarni yuborish</button></div></div>
 <div id="toast"></div>
 <div id="joy"><div id="knob"></div></div>
+<div id="abBar">
+<button id="ab_human" style="background:radial-gradient(circle at 50% 35%,#f0f4ff,#7a8aa8)" aria-label="Qilichlar maydoni"><svg viewBox="0 0 48 48" width="70%" height="70%"><path d="M8 40h32" stroke="#3a2a10" stroke-width="3"/><path d="M14 40l3-26 3 26M24 40V8M28 40l3-22 3 22" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M20 16h8" stroke="#e6b34a" stroke-width="3"/></svg><span class="cdn"></span></button>
+<button id="ab_elf" style="background:radial-gradient(circle at 50% 35%,#c8ffe0,#2f8a5a)" aria-label="Osmon nayzalari"><svg viewBox="0 0 48 48" width="70%" height="70%"><g stroke="#fff" stroke-width="2.6"><path d="M12 6v26M24 4v30M36 6v26"/></g><g fill="#eaffd0"><path d="M9 30l3 8 3-8zM21 32l3 8 3-8zM33 30l3 8 3-8z"/></g><path d="M6 44h36" stroke="#9affc0" stroke-width="2"/></svg><span class="cdn"></span></button>
+<button id="ab_beast" style="background:radial-gradient(circle at 50% 35%,#ffd8a0,#b8601a)" aria-label="Yirtqich changal"><svg viewBox="0 0 48 48" width="70%" height="70%"><g stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"><path d="M12 8q4 18-2 32M24 6q4 20-2 36M36 8q4 18-2 32"/></g></svg><span class="cdn"></span></button>
+<button id="ab_demon" style="background:radial-gradient(circle at 50% 35%,#ff8a7a,#5a0a14)" aria-label="Iblis nayzasi"><svg viewBox="0 0 48 48" width="70%" height="70%"><path d="M6 42L36 12" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M34 6l8 0 0 8-6 2-4-4z" fill="#ffb0a0"/><path d="M20 22l-6-2M24 26l-2-6" stroke="#ff4a30" stroke-width="2.5"/></svg><span class="cdn"></span></button>
+</div>
 <div id="btns"><button id="bSk" aria-label="Oltin qilich"><svg viewBox="0 0 48 48" width="70%" height="70%" aria-hidden="true"><circle cx="24" cy="22" r="17" fill="#fff3c0" opacity=".35"/><path d="M24 3l5 7-2 22h-6l-2-22z" fill="#fff8e0" stroke="#7a4a00" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 32h22" stroke="#7a4a00" stroke-width="4.5" stroke-linecap="round"/><path d="M24 34v8" stroke="#5a2a14" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="44" r="2.6" fill="#7a4a00"/></svg><span class="cdn"></span></button><button id="bCmd" aria-label="Yordamchilarni yuborish"><svg viewBox="0 0 48 48" width="62%" height="62%" aria-hidden="true"><path d="M14 6v36" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M16 8h20l-5 7 5 7H16z" fill="#7dff9a" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="14" cy="42" r="3" fill="#fff"/></svg></button><button id="bFly" aria-label="Uchish"><svg viewBox="0 0 48 48" width="66%" height="66%" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 30c-6-10-14-14-20-14 4 4 5 8 6 12 3-2 6-2 8 0 1-3 3-4 6 2z"/><path d="M24 30c6-10 14-14 20-14-4 4-5 8-6 12-3-2-6-2-8 0-1-3-3-4-6 2z"/><path d="M24 30v10" opacity=".7"/></svg></button><button id="bDash" aria-label="Tezlik"><svg viewBox="0 0 48 48" width="62%" height="62%" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14l12 10-12 10"/><path d="M30 14l12 10-12 10" opacity=".7"/><path d="M6 18h8M4 24h10M6 30h8" opacity=".8"/></svg></button><button id="bJmp" aria-label="Sakrash"><svg viewBox="0 0 48 48" width="62%" height="62%" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 38V12M14 22l10-10 10 10"/><path d="M14 42h20" opacity=".6"/></svg></button><button id="bAtk" aria-label="Zarba"><svg viewBox="0 0 48 48" width="62%" height="62%" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 36 34 14l4-6-6 4-22 22"/><path d="M9 33l6 6M7 41l4-4"/><path d="M40 22c2 8-2 16-10 19" stroke="#ffd860" opacity=".9"/></svg></button></div>
 <div id="ov"><div><h1 id="ovT">Wind Island</h1><p id="ovP">Mahluqlarni yenging, sandiqlarni oching va darajangizni oshiring!</p><div id="sexSel"><button class="sexB on" data-s="m" type="button">♂ Erkak ritsar</button><button class="sexB" data-s="f" type="button">♀ Ayol ritsar</button></div><input id="nm" maxlength="14" placeholder="Ismingizni yozing" autocomplete="off" enterkeyhint="go"><br><button id="ovB">Start</button></div></div>
 <style>
@@ -1129,7 +1137,7 @@ function kPush(o,canEnter){for(const k of KD){const dx=o.x-k.x,dz=o.z-k.z,d=Math
 function kHit(f,dmg,src){if(f.dead||f.k.ruled)return;f.hp-=dmg;f.fl=.15;f.k.angry=45;
  if(f.hp<=0){f.dead=true;f.g.visible=false;f.rt=f.kind==='king'?300:f.kind==='guard'?90:60;
   credit(src,f.kind==='king'?'king':f.kind==='guard'?'guard':'citizen');
-  if(f.kind==='king'){f.k.angry=0;if(!src||src.ally){BD+=60;stats();hp=MH;hpUI();joinComp(f.k.style);crownKingdom(f.k)}else toast(`${f.n} yengildi! Zarba kuchi ${PD}`)}}}
+  if(f.kind==='king'){f.k.angry=0;if(!src||src.ally){BD+=60;stats();hp=MH;hpUI();unlockAb(f.k.style);crownKingdom(f.k)}else toast(`${f.n} yengildi! Zarba kuchi ${PD}`)}}}
 function kMove(f,tx,tz,spd,dt,stop=.6){const dx=tx-f.x,dz=tz-f.z,d=Math.hypot(dx,dz);let v=0;if(d>stop){v=Math.min(spd,d*3);f.x+=dx/d*v*dt;f.z+=dz/d*v*dt;f.rot=Math.atan2(dx,dz)}
  const k=f.k,cx=f.x-k.x,cz=f.z-k.z,cd=Math.hypot(cx,cz)||.01;if(cd>KR-2){f.x=k.x+cx/cd*(KR-2);f.z=k.z+cz/cd*(KR-2)}
  const ox=f.x-k.core.x,oz=f.z-k.core.z,od=Math.hypot(ox,oz)||.01;if(od<k.core.r+.5){f.x=k.core.x+ox/od*(k.core.r+.5);f.z=k.core.z+oz/od*(k.core.r+.5)}
@@ -1519,7 +1527,7 @@ const SK='wi_save1';let dbDoc=null,dbBusy=false,lastSave='';
 for(const b of builds)for(const m of b.mats)m.userData.c0=m.color.clone();
 function snap(){return{pr:typeof PR!=='undefined'&&PR&&PR.free?1:0,v:1,t:Date.now(),LV,XP,BD,got,cr:crystals.map(c=>c.on?1:0),px:Math.round(px*10)/10,pz:Math.round(pz*10)/10,hl:heroes.map(h=>[h.lv,h.xp]),wp:WPS.map(w=>w.on?1:0),comp:COMPS.slice(),rule:KD.map(k=>k.ruled?1:0),rv:RIV?[RIV.lv,RIV.kills]:null,ob:(ORBS||[]).map(o=>o.on?0:1).join(''),hs:(STAT||[]).map(o=>o.on?1:0),pzl:(PUZ||[]).map(o=>o.done?1:0)}}
 var WSAVE=null;function wApply(o){if(o.ob)[...o.ob].forEach((v,i)=>{const b=ORBS[i];if(b&&v==='1'&&b.on){b.on=false;b.g.visible=false}});(o.hs||[]).forEach((v,i)=>{if(v&&STAT[i])statOn(STAT[i],true)});(o.pzl||[]).forEach((v,i)=>{if(v&&PUZ[i]&&!PUZ[i].done)puzDone(PUZ[i],true)})}
-function applySave(o){if(!o||o.v!==1)return;if(o.pr){PRSAVE=1;if(typeof PR!=='undefined'&&PR&&!PR.free)prFree(true)}if(typeof ORBS!=='undefined'&&ORBS&&ORBS.length)wApply(o);else WSAVE=o;(o.comp||[]).forEach(st=>joinComp(st,true));(o.rule||[]).forEach((v,i)=>{if(v&&KD[i])crownKingdom(KD[i],true)});if(o.rv&&RIV){RIV.kills=o.rv[1]|0}(o.wp||[]).forEach((v,i)=>{if(v&&WPS[i]&&!WPS[i].on)unlockWp(WPS[i],true)});LV=o.LV|0||1;XP=o.XP|0;BD=o.BD|0;got=o.got|0;if(isMax())LV=999;
+function applySave(o){if(!o||o.v!==1)return;if(o.pr){PRSAVE=1;if(typeof PR!=='undefined'&&PR&&!PR.free)prFree(true)}if(typeof ORBS!=='undefined'&&ORBS&&ORBS.length)wApply(o);else WSAVE=o;(o.comp||[]).forEach(st=>unlockAb(st,true));(o.rule||[]).forEach((v,i)=>{if(v&&KD[i])crownKingdom(KD[i],true)});if(o.rv&&RIV){RIV.kills=o.rv[1]|0}(o.wp||[]).forEach((v,i)=>{if(v&&WPS[i]&&!WPS[i].on)unlockWp(WPS[i],true)});LV=o.LV|0||1;XP=o.XP|0;BD=o.BD|0;got=o.got|0;if(isMax())LV=999;
  (o.cr||[]).forEach((v,i)=>{const c=crystals[i];if(c){c.on=!!v;c.gp.visible=!!v;c.rsp=v?0:180}});
  if(typeof o.px==='number'&&isFinite(o.px)&&H(o.px,o.pz)>WL-1){px=o.px;pz=o.pz;py=GY(px,pz)}
  (o.hl||[]).forEach(([l,x],i)=>{const h=heroes[i];if(h){h.lv=l|0||1;h.xp=x|0;heroStats(h);h.hp=h.max}});
@@ -1568,7 +1576,7 @@ function attack(){if(!run||pDead)return;if(atkT>.08){atkQ=true;return}
  if(!FB.dead&&Math.hypot(FB.x-px,FB.z-pz)<FB.r+3.2+RB){HF(px+fx*2.5,pz+fz*2.5);fbHit(D,null)}
  for(const h of heroes){if(h.dead||h.team!==1)continue;const dx=h.x-px,dz=h.z-pz,d=Math.hypot(dx,dz)||.01;if(d<2.9+RB&&(d<1.1||(dx*fx+dz*fz)/d>.2)){h.kx=dx/d*6;h.kz=dz/d*6;HF(h.x,h.z);heroHurt(h,D,null)}}
  if(hits){hitStop=combo===3?.11:.06;shake=combo===3?.35:.15}}
-addEventListener('keydown',e=>{if(e.target.id==='nm')return;keys[e.code]=true;if(e.code==='Space'){e.preventDefault();jump()}if(e.code==='KeyJ'||e.code==='KeyK')attack();if(e.code==='KeyQ'||e.code==='KeyL')skill();if(e.code==='KeyF'){toggleFly();$('bFly').classList.toggle('on',flying)}if(e.code==='KeyG')cmdAhead();if(e.code==='KeyM'){mapOpen?closeMap():openMap()}if(e.code.startsWith('Shift'))dash()});
+addEventListener('keydown',e=>{if(e.target.id==='nm')return;keys[e.code]=true;if(e.code==='Space'){e.preventDefault();jump()}if(e.code==='KeyJ'||e.code==='KeyK')attack();if(e.code==='KeyQ'||e.code==='KeyL')skill();if(e.code==='KeyF'){toggleFly();$('bFly').classList.toggle('on',flying)}if(e.code==='KeyG')cmdAhead();if(e.code==='Digit1')useAb('human');if(e.code==='Digit2')useAb('elf');if(e.code==='Digit3')useAb('beast');if(e.code==='Digit4')useAb('demon');if(e.code==='KeyM'){mapOpen?closeMap():openMap()}if(e.code.startsWith('Shift'))dash()});
 addEventListener('keyup',e=>keys[e.code]=false);
 for(const[id,f]of[['bCmd',()=>cmdAhead()],['bFly',()=>{toggleFly();$('bFly').classList.toggle('on',flying)}],['bSk',()=>skill()],['bAtk',attack],['bJmp',jump],['bDash',dash]])$(id).addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();f()});
 const joy=$('joy'),knob=$('knob');let jid=null;
@@ -2010,6 +2018,64 @@ function setRally(x,z,silent){if(H(x,z)<WL+.5){for(let k=1;k<=10;k++){const f=1-
  if(!silent){const n=allies.filter(a=>!a.home).length;toast(n?`Yordamchilar (${n}) shu yerga yuborildi`:'Hozircha yordamchilar yo\'q');for(let k=0;k<16;k++)emit(x,GY(x,z)+.5,z,rnd(-2,2),rnd(1,4),rnd(-2,2),rnd(.4,.8),4,1)}}
 function cmdAhead(){if(!run||pDead)return;const fx=Math.sin(rot),fz=Math.cos(rot);setRally(px+fx*14,pz+fz*14)}
 function rallyAnim(t){if(!rallyF.visible)return;rallyF.userData.cl.rotation.y=Math.sin(t*3)*.25;rallyF.userData.rg.scale.setScalar(1+Math.sin(t*3)*.08)}
+
+// ===== boss abilities (instead of companions) =====
+const ABD={human:{n:'Qilichlar maydoni',cd:10,boss:'odamlar'},elf:{n:'Osmon nayzalari',cd:12,boss:'elflar'},beast:{n:'Yirtqich changal',cd:9,boss:'hayvon-odamlar'},demon:{n:'Iblis nayzasi',cd:8,boss:'iblislar'}};
+const ABCD={human:0,elf:0,beast:0,demon:0},ABFX=[];
+function unlockAb(st,silent){if(!ABD[st])return;if(!COMPS.includes(st))COMPS.push(st);const b=document.getElementById('ab_'+st);if(b)b.classList.add('on');
+ if(!silent){setTimeout(()=>toast('Yangi qobiliyat: '+ABD[st].n+'!'),1200);try{save()}catch(e){}}}
+['human','elf','beast','demon'].forEach(st=>{const b=document.getElementById('ab_'+st);if(b)b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();useAb(st)})});
+function abFoes(x,z,r){const out=[],c=(o,X,Z,rr)=>{if(Math.hypot(X-x,Z-z)<r+(rr||0))out.push(o)};
+ for(const e of ents)if(!e.dead&&e.sp.host)c(e,e.x,e.z);for(const f of kfolk)if(!f.dead&&f.k.angry>0&&f.kind!=='res')c(f,f.x,f.z,f.r||0);
+ for(const u of units)if(!u.dead&&u.team===1)c(u,u.x,u.z);for(const K of krakens)if(!K.dead)c(K,K.x,K.z,6);
+ if(!FB.dead&&FB.act)c(FB,FB.x,FB.z,FB.r||6);if(RIV&&!RIV.dead)c(RIV,RIV.x,RIV.z);return out}
+function abHit(x,z,r,dmg,tag){const l=abFoes(x,z,r);for(const o of l){if(tag){if(o[tag])continue;o[tag]=1;setTimeout(()=>{o[tag]=0},1500)}hitAny(o,Math.round(dmg),null);if(o.sp&&!o.sp.heavy){const d=Math.hypot(o.x-x,o.z-z)||1;o.kx=(o.x-x)/d*9;o.kz=(o.z-z)/d*9}
+  if(nums.length<14){const y=GY(o.x,o.z)+1.6,lb=label(String(Math.round(dmg)),'#ffe080');lb.position.set(o.x,y+1,o.z);lb.scale.set(1.9,.36,1);nums.push({lb,t:0})}}return l.length}
+const abSteel=std(0xe8eef6,.15,1,{emissive:L(0x6a5010),emissiveIntensity:.5}),abGold=std(0xf3c64a,.25,.9,{emissive:L(0x6a4a00),emissiveIntensity:.6}),
+ abDemon=std(0x2a0a10,.3,.7,{emissive:L(0xc01020),emissiveIntensity:1.4}),abElf=new W.MeshStandardMaterial({color:L(0xd8ffe8),emissive:L(0x40ff9a),emissiveIntensity:2,roughness:.2,transparent:true,opacity:.95});
+const abAdd=(m)=>{S.add(m);return m},abWood=std(0x5a3a20,.6),glowS=(c,sc)=>{const g=new W.Sprite(new W.SpriteMaterial({map:glowT,color:c,transparent:true,blending:W.AdditiveBlending,depthWrite:false}));g.scale.setScalar(sc);return g};
+function mkBlade(sword){const g=new W.Group();if(sword){scl(mk(box,abSteel,0,1.3,0,g),.16,2.4,.05);scl(mk(box,abGold,0,.1,0,g),.7,.12,.14);scl(mk(cone,abSteel,0,2.65,0,g),.08,.3,.03)}
+ else{scl(mk(cyl,abWood,0,.9,0,g),.05,2,.05);scl(mk(cone,abSteel,0,2.25,0,g),.14,.7,.14);scl(mk(box,abGold,0,1.85,0,g),.3,.06,.06)}return g}
+function useAb(st){if(!run||pDead||ENDING||!COMPS.includes(st)||ABCD[st]>0)return;ABCD[st]=ABD[st].cd;const K=PD;
+ const fx0=Math.sin(rot),fz0=Math.cos(rot),gy=GY(px,pz);
+ if(st==='human'){shake=.5;fx(px,gy+.5,pz,0xffe0a0,6,.4);
+  [[3.2,10,0],[6,16,.18],[9,22,.36]].forEach(([r,n,dl],wi)=>setTimeout(()=>{if(pDead)return;const cx=px,cz=pz;
+   for(let i=0;i<n;i++){const a=i/n*6.283+wi*.3,x=cx+Math.cos(a)*r+rnd(-.4,.4),z=cz+Math.sin(a)*r+rnd(-.4,.4),y=GY(x,z),b=abAdd(mkBlade(i%2===0));
+    b.position.set(x,y-3,z);b.rotation.set(rnd(-.35,.35),rnd(0,6),rnd(-.35,.35));b.scale.setScalar(rnd(1,1.5));ABFX.push({o:b,t:0,life:1.4,y,kind:'blade'});
+    for(let k=0;k<3;k++)emit(x,y+.2,z,rnd(-2,2),rnd(2,5),rnd(-2,2),rnd(.4,.8),4)}
+   const rg=abAdd(new W.Mesh(new W.RingGeometry(r-.6,r+.6,48),new W.MeshBasicMaterial({color:0xffd080,transparent:true,opacity:.8,blending:W.AdditiveBlending,depthWrite:false,side:W.DoubleSide})));rg.rotation.x=-Math.PI/2;rg.position.set(cx,GY(cx,cz)+.15,cz);ABFX.push({o:rg,t:0,life:.5,kind:'fade',grow:.3});
+   abHit(cx,cz,r+1.2,K*4,'_abh'+wi);shake=Math.max(shake,.3)},dl*1000));toast(ABD.human.n+'!')}
+ if(st==='demon'){const g=new W.Group();scl(mk(cyl,abDemon,0,0,0,g),.09,7,.09).rotation.x=Math.PI/2;const tip=scl(mk(cone,abDemon,0,0,4.1,g),.32,1.6,.32);tip.rotation.x=Math.PI/2;
+  for(let k=0;k<4;k++){const sp=scl(mk(cone,abDemon,(k%2?1:-1)*.25,0,2.6-k*.5,g),.07,.6,.07);sp.rotation.set(Math.PI/2,0,(k%2?-1:1)*.9)}
+  const gl=glowS(0xff2030,3.2);gl.position.z=3.6;g.add(gl);const gl2=glowS(0x800010,7);g.add(gl2);
+  g.position.set(px+fx0*1.2,py+1.5,pz+fz0*1.2);g.rotation.y=rot;abAdd(g);ABFX.push({o:g,t:0,life:.75,kind:'spear',vx:fx0*60,vz:fz0*60,dmg:K*5,hit:new Set()});
+  fx(px,py+1.5,pz,0xff2030,4,.25);shake=.25;toast(ABD.demon.n+'!')}
+ if(st==='elf'){const cx=px+fx0*11,cz=pz+fz0*11,cy=GY(cx,cz);
+  const gl=abAdd(new W.Mesh(new W.RingGeometry(6.4,7.2,6,1),new W.MeshBasicMaterial({color:0x7dffb0,transparent:true,opacity:.85,blending:W.AdditiveBlending,depthWrite:false,side:W.DoubleSide})));gl.rotation.x=-Math.PI/2;gl.position.set(cx,cy+.2,cz);ABFX.push({o:gl,t:0,life:2.2,kind:'spin'});
+  const gl2=abAdd(new W.Mesh(new W.RingGeometry(7.4,7.7,48),gl.material.clone()));gl2.rotation.x=-Math.PI/2;gl2.position.set(cx,cy+.2,cz);ABFX.push({o:gl2,t:0,life:2.2,kind:'fade'});
+  for(let i=0;i<34;i++)setTimeout(()=>{const a=rnd(0,6.283),r=Math.sqrt(Math.random())*7,x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r,g=new W.Group();
+   scl(mk(cyl,abElf,0,0,0,g),.05,3,.05);const t=scl(mk(cone,abElf,0,-1.8,0,g),.13,.6,.13);t.rotation.x=Math.PI;const gg=glowS(0x7dffb0,1.6);gg.position.y=-1.8;g.add(gg);
+   g.position.set(x+4,GY(x,z)+26,z-4);g.rotation.z=-.15;g.rotation.x=.15;abAdd(g);ABFX.push({o:g,t:0,life:.42,kind:'fall',x,z,y0:GY(x,z)+26,gy:GY(x,z),dmg:K*1.6})},i*45);
+  toast(ABD.elf.n+'!')}
+ if(st==='beast'){const cx=px+fx0*3.5,cz=pz+fz0*3.5;shake=.4;
+  for(let k=0;k<3;k++)setTimeout(()=>{const g=new W.Group();g.position.set(px+fx0*3,py+1.6,pz+fz0*3);g.rotation.y=rot;abAdd(g);
+   for(let j=0;j<3;j++){const m=new W.Mesh(new W.RingGeometry(3.6+j*.1,3.9+j*.1,40,1,-.9,1.8),new W.MeshBasicMaterial({color:j===1?0xffffff:0xff9a30,transparent:true,blending:W.AdditiveBlending,depthWrite:false,side:W.DoubleSide}));
+    m.position.set((j-1)*.7,0,-2.4);m.rotation.set(0,Math.PI/2,(k-1)*.5+Math.PI/2);g.add(m)}
+   ABFX.push({o:g,t:0,life:.35,kind:'fade',grow:.7});abHit(px+fx0*4,pz+fz0*4,5.2,K*2.2,'_abc'+k);burst(px+fx0*4,py+1.5,pz+fz0*4,24,10,1);fx(px+fx0*4,py+1.5,pz+fz0*4,0xff8a20,4,.25)},k*130);
+  toast(ABD.beast.n+'!')}}
+function abStep(dt){for(const st in ABCD){if(ABCD[st]>0){ABCD[st]-=dt;const b=document.getElementById('ab_'+st);if(b){b.classList.toggle('cd',ABCD[st]>0);b.querySelector('.cdn').textContent=ABCD[st]>0?Math.ceil(ABCD[st]):''}}}
+ for(let i=ABFX.length-1;i>=0;i--){const f=ABFX[i];f.t+=dt;const k=f.t/f.life,o=f.o;
+  if(f.kind==='blade'){const up=Math.min(1,f.t/.12);o.position.y=f.y-3+up*3.2-(k>.75?(k-.75)*14:0)}
+  else if(f.kind==='fade'){o.scale.setScalar(1+k*(f.grow||0));o.traverse(m=>{if(m.material)m.material.opacity=Math.max(0,1-k)})}
+  else if(f.kind==='spin'){o.rotation.z+=dt*2;o.material.opacity=Math.max(0,.85*(1-k*k))}
+  else if(f.kind==='spear'){o.position.x+=f.vx*dt;o.position.z+=f.vz*dt;o.position.y=Math.max(o.position.y,GY(o.position.x,o.position.z)+1);
+   for(let j=0;j<4;j++)emit(o.position.x+rnd(-.3,.3),o.position.y+rnd(-.3,.3),o.position.z+rnd(-.3,.3),rnd(-1,1),rnd(0,2),rnd(-1,1),rnd(.3,.6),1);
+   for(const t of abFoes(o.position.x,o.position.z,2.6))if(!f.hit.has(t)){f.hit.add(t);hitAny(t,Math.round(f.dmg),null);fx(t.x,GY(t.x,t.z)+1.4,t.z,0xff2030,3.5,.3);burst(t.x,GY(t.x,t.z)+1.4,t.z,18,9,1);hitStop=.04}
+   if(k>=1){const x=o.position.x,z=o.position.z;fx(x,GY(x,z)+1,z,0xff2010,9,.5);fx(x,GY(x,z)+1,z,0x300008,5,.7);burst(x,GY(x,z)+1,z,40,14,1);abHit(x,z,5,f.dmg*.6);shake=.35}}
+  else if(f.kind==='fall'){const e=Math.min(1,k);o.position.set(f.x+4*(1-e),f.y0+(f.gy-f.y0)*e,f.z-4*(1-e));
+   if(k>=1&&!f.done){f.done=1;fx(f.x,f.gy+.4,f.z,0x7dffb0,3,.3);for(let j=0;j<10;j++)emit(f.x,f.gy+.3,f.z,rnd(-3,3),rnd(1,4),rnd(-3,3),rnd(.3,.7),2);abHit(f.x,f.z,2.3,f.dmg);f.life=f.t+.5;f.kind='stuck'}}
+  else if(f.kind==='stuck'){o.traverse(m=>{if(m.material&&m.material.transparent)m.material.opacity=Math.max(0,1-(f.t-f.life+.5)*2)})}
+  if(f.t>=f.life){S.remove(o);o.traverse(m=>{if(m.isSprite)m.material.dispose()});ABFX.splice(i,1)}}}
 let nmTag=null;
 try{$('nm').value=localStorage.getItem('sv_name')||''}catch(e){}
 function setName(){const n=$('nm').value.trim()||'Ritsar';try{localStorage.setItem('sv_name',n)}catch(e){}
@@ -2019,7 +2085,7 @@ document.querySelectorAll('.sexB').forEach(b=>b.addEventListener('click',()=>set
 function loop(){requestAnimationFrame(loop);const dt=Math.min(clk.getDelta(),.05);t+=dt;let gdt=dt;if(hitStop>0){hitStop-=dt;gdt=dt*.06}
  if(MOB&&innerHeight>innerWidth)return;
  P.scale.setScalar(1+Math.min(.3,(LV-1)*.01));
- if(run&&!mapOpen&&!ENDING){step(gdt);chestStep(gdt);worldStep(gdt);wpStep();prStep(gdt)}prAnim(t);rallyAnim(t);worldAnim(t,dt);grassStep();wpAnim(t);
+ if(run&&!mapOpen&&!ENDING){abStep(gdt);step(gdt);chestStep(gdt);worldStep(gdt);wpStep();prStep(gdt)}prAnim(t);rallyAnim(t);worldAnim(t,dt);grassStep();wpAnim(t);
  if(nmTag){nmTag.position.set(px,py+3*P.scale.y,pz);nmTag.visible=!pDead}
  uT.value=t;npcAnim(t);ring.rotation.y+=dt*.8;ring.rotation.x=Math.sin(t*.7)*.4;
  P.position.set(px,py,pz);P.rotation.y=rot+twist;P.visible=!pDead&&(hurtT<=0||Math.floor(t*14)%2===0);warAnim(t,dt);allyAnim(t,dt);krakenAnim(t);heroAnim();fxStep(dt);kAnim(t,dt);fbAnim(t,dt);
